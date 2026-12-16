@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>电商款号尺码记录</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f7fa;
+    color: #222;
+  }
+  .app {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 18px;
+    margin: 6px 0 12px;
+    text-align: center;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  button, .file-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    background: #1677ff;
+    color: #fff;
+  }
+  button.secondary, .file-btn.secondary {
+    background: #fff;
+    color: #333;
+    border: 1px solid #d9d9d9;
+  }
+  button.danger {
+    background: #fff;
+    color: #d4380d;
+    border: 1px solid #ffccc7;
+  }
+  .table-wrap {
+    background: #fff;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th, td {
+    border: 1px solid #e5e7eb;
+    text-align: center;
+    padding: 4px;
+    vertical-align: middle;
+  }
+  th {
+    background: #fafafa;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 6px 2px;
+  }
+  .th-sub { font-weight: 400; color: #888; font-size: 11px; }
+  td { height: 68px; }
+  .col-style { width: 80px; }
+  .col-img { width: 82px; }
+  .col-size { width: 52px; }
+  .col-days { width: 105px; }
+  .col-op { width: 44px; }
+
+  input.style-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    padding: 6px 2px;
+  }
+  input.qty-input {
+    width: 100%;
+    border: 1px solid transparent;
+    background: #f8fafc;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 15px;
+    outline: none;
+    padding: 8px 0;
+  }
+  input.qty-input:focus {
+    border-color: #1677ff;
+    background: #fff;
+  }
+  /* 隐藏数字输入上下箭头 */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] { -moz-appearance: textfield; }
+
+  .img-box {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    background: #fafafa;
+  }
+  .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .days-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #f0f5ff;
+    color: #1677ff;
+    white-space: nowrap;
+  }
+  .days-badge.warn {
+    background: #fff1f0;
+    color: #cf1322;
+  }
+  .del-btn {
+    background: transparent;
+    color: #999;
+    font-size: 20px;
+    padding: 4px 8px;
+  }
+  .tips {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.6;
+  }
+
+  /* 生成图片弹窗 */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 99;
+  }
+  .modal.hidden { display: none; }
+  .modal-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow: auto;
+    text-align: center;
+  }
+  .modal-content p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #333;
+  }
+  #exportPreview {
+    max-width: 100%;
+    max-height: 60vh;
+    display: block;
+    margin: 0 auto 12px;
+    border: 1px solid #eee;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .modal-actions a {
+    text-decoration: none;
+    background: #1677ff;
+    color: #fff;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>电商款号尺码记录</h1>
+
+  <div class="toolbar">
+    <button onclick="addRow()">+ 新增款号</button>
+    <button onclick="generateTableImage()">生成表格图片</button>
+    <button class="secondary" onclick="exportBackup()">导出备份</button>
+    <label class="file-btn secondary">
+      导入备份
+      <input type="file" accept=".json,application/json" hidden onchange="importBackup(event)">
+    </label>
+    <button class="danger" onclick="clearAll()">清空</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th rowspan="2" class="col-style">款号</th>
+          <th rowspan="2" class="col-img">图片</th>
+          <th colspan="4">尺码与数量</th>
+          <th rowspan="2" class="col-days">超过未改<br><span class="th-sub">(天)</span></th>
+          <th rowspan="2" class="col-op">删</th>
+        </tr>
+        <tr>
+          <th class="col-size">M</th>
+          <th class="col-size">L</th>
+          <th class="col-size">XL</th>
+          <th class="col-size">XXL</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="tips">
+    提示：修改款号、图片或任意尺码数量后，未修改天数自动归 0；超过 7 天标红。图片会自动压缩后保存在本机浏览器。
+  </div>
+</div>
+
+<!-- 图片预览弹窗 -->
+<div id="imgModal" class="modal hidden">
+  <div class="modal-content">
+    <p>图片已生成：手机可长按图片保存，电脑点“下载图片”</p>
+    <img id="exportPreview" alt="表格图片">
+    <div class="modal-actions">
+      <a id="downloadLink" download="款号尺码表.png">下载图片</a>
+      <button class="secondary" onclick="closeModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'ec_size_tracker_v1';
+const WARN_DAYS = 7;
+const SIZES = ['M', 'L', 'XL', 'XXL'];
+let items = [];
+
+/* ---------- 初始化 ---------- */
+function init() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try {
+      items = JSON.parse(raw);
+    } catch (e) {
+      items = [];
+    }
+  }
+  if (!Array.isArray(items) || items.length === 0) {
+    // 默认给你手绘图里的两条示例
+    const now = Date.now();
+    items = [
+      {
+        id: 'sample_701',
+        style: '701',
+        img: '',
+        qty: { M: 6, L: 1, XL: 3, XXL: 2 },
+        lastModified: now
+      },
+      {
+        id: 'sample_301',
+        style: '301',
+        img: '',
+        qty: { M: 0, L: 0, XL: 1, XXL: 0 },
+        lastModified: now - 7 * 86400000
+      }
+    ];
+    saveData();
+  }
+  renderTable();
+}
+
+/* ---------- 保存 ---------- */
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch (e) {
+    alert('本地保存失败：可能是图片过多导致容量超限，请删除部分图片或先导出备份。');
+    console.error(e);
+  }
+}
+
+/* ---------- 天数计算 ---------- */
+function calcDays(ts) {
+  return Math.max(0, Math.floor((Date.now() - ts) / 86400000));
+}
+
+function daysBadgeHtml(ts) {
+  const d = calcDays(ts);
+  return `<span class="days-badge ${d >= WARN_DAYS ? 'warn' : ''}">${d} 天</span>`;
+}
+
+/* ---------- 渲染表格 ---------- */
+function renderTable() {
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = '';
+
+  items.forEach(item => {
+    const tr = document.createElement('tr');
+    tr.dataset.id = item.id;
+
+    // 款号
+    const tdStyle = document.createElement('td');
+    const styleInput = document.createElement('input');
+    styleInput.className = 'style-input';
+    styleInput.type = 'text';
+    styleInput.value = item.style || '';
+    styleInput.placeholder = '款号';
+    styleInput.oninput = e => {
+      item.style = e.target.value;
+      touchItem(item);
+    };
+    tdStyle.appendChild(styleInput);
+    tr.appendChild(tdStyle);
+
+    // 图片
+    const tdImg = document.createElement('td');
+    const imgLabel = document.createElement('label');
+    imgLabel.className = 'img-box';
+    imgLabel.title = '点击上传/拍照';
+    if (item.img) {
+      const img = document.createElement('img');
+      img.src = item.img;
+      imgLabel.appendChild(img);
+    } else {
+      const span = document.createElement('span');
+      span.textContent = '+图';
+      imgLabel.appendChild(span);
+    }
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.hidden = true;
+    fileInput.onchange = async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImage(file, 160);
+        item.img = dataUrl;
+        touchItem(item);
+        renderTable();
+      } catch (err) {
+        alert('图片处理失败，请换一张试试');
+      }
+    };
+    imgLabel.appendChild(fileInput);
+    tdImg.appendChild(imgLabel);
+    tr.appendChild(tdImg);
+
+    // M/L/XL/XXL 数量
+    SIZES.forEach(size => {
+      const td = document.createElement('td');
+      const input = document.createElement('input');
+      input.className = 'qty-input';
+      input.type = 'number';
+      input.min = '0';
+      input.step = '1';
+      input.inputMode = 'numeric';
+      input.value = Number(item.qty[size]) || 0;
+      input.oninput = e => {
+        const val = Math.max(0, parseInt(e.target.value || '0', 10) || 0);
+        item.qty[size] = val;
+        touchItem(item);
+      };
+      input.onblur = e => {
+        e.target.value = item.qty[size];
+      };
+      td.appendChild(input);
+      tr.appendChild(td);
+    });
+
+    // 未修改天数
+    const tdDays = document.createElement('td');
+    tdDays.className = 'days-cell';
+    tdDays.innerHTML = daysBadgeHtml(item.lastModified);
+    tr.appendChild(tdDays);
+
+    // 删除
+    const tdOp = document.createElement('td');
+    const delBtn = document.createElement('button');
+    delBtn.className = 'del-btn';
+    delBtn.textContent = '×';
+    delBtn.title = '删除';
+    delBtn.onclick = () => {
+      if (confirm(`确定删除款号「${item.style || '未填'}」吗？`)) {
+        items = items.filter(x => x.id !== item.id);
+        saveData();
+        renderTable();
+      }
+    };
+    tdOp.appendChild(delBtn);
+    tr.appendChild(tdOp);
+
+    tbody.appendChild(tr);
+  });
+}
+
+/* ---------- 修改归零逻辑 ---------- */
+function touchItem(item) {
+  item.lastModified = Date.now();
+  saveData();
+  updateRowDays(item.id);
+}
+
+function updateRowDays(id) {
+  const item = items.find(x => x.id === id);
+  const tr = document.querySelector(`tr[data-id="${id}"]`);
+  if (!item || !tr) return;
+  const cell = tr.querySelector('.days-cell');
+  if (cell) cell.innerHTML = daysBadgeHtml(item.lastModified);
+}
+
+// 每分钟刷新一次天数（跨天时自动变化）
+setInterval(() => {
+  document.querySelectorAll('tr[data-id]').forEach(tr => {
+    const item = items.find(x => x.id === tr.dataset.id);
+    if (item) {
+      const cell = tr.querySelector('.days-cell');
+      if (cell) cell.innerHTML = daysBadgeHtml(item.lastModified);
+    }
+  });
+}, 60000);
+
+/* ---------- 新增行 ---------- */
+function addRow() {
+  const item = {
+    id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    style: '',
+    img: '',
+    qty: { M: 0, L: 0, XL: 0, XXL: 0 },
+    lastModified: Date.now()
+  };
+  items.push(item);
+  saveData();
+  renderTable();
+  // 滚动到新行并聚焦款号
+  const tr = document.querySelector(`tr[data-id="${item.id}"]`);
+  if (tr) {
+    tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const input = tr.querySelector('.style-input');
+    if (input) input.focus();
+  }
+}
+
+/* ---------- 图片压缩 ---------- */
+function compressImage(file, maxSize = 160) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w >= h) {
+          if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+        } else {
+          if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.75));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- 生成表格图片 ---------- */
+async function generateTableImage() {
+  if (items.length === 0) {
+    alert('还没有数据，请先新增款号');
+    return;
+  }
+
+  // 预加载图片
+  const loadedImgs = await Promise.all(
+    items.map(item => loadImage(item.img))
+  );
+
+  const scale = 2;
+  const width = 620;
+  const paddingX = 30;
+  const titleArea = 54;
+  const headerRow1 = 44;
+  const headerRow2 = 40;
+  const rowHeight = 76;
+  const footerHeight = 36;
+  const height = titleArea + headerRow1 + headerRow2 + items.length * rowHeight + footerHeight + 24;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+
+  // 背景
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, width, height);
+
+  // 标题
+  ctx.fillStyle = '#222';
+  ctx.font = 'bold 20px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('电商款号尺码数量表', width / 2, titleArea / 2 + 6);
+
+  // 列边界
+  const x = [30, 120, 220, 280, 340, 400, 460, 590];
+  let y = titleArea;
+
+  // 表头背景
+  ctx.fillStyle = '#fafafa';
+  ctx.fillRect(x[0], y, x[7] - x[0], headerRow1 + headerRow2);
+
+  // 网格线函数
+  function strokeRect(x1, y1, x2, y2) {
+    ctx.strokeStyle = '#d9d9d9';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+  }
+
+  // 表头单元格
+  strokeRect(x[0], y, x[1], y + headerRow1 + headerRow2); // 款号
+  strokeRect(x[1], y, x[2], y + headerRow1 + headerRow2); // 图片
+  strokeRect(x[2], y, x[6], y + headerRow1);             // 尺码与数量
+  strokeRect(x[6], y, x[7], y + headerRow1 + headerRow2); // 超时未改
+
+  for (let i = 0; i < 4; i++) {
+    strokeRect(x[2 + i], y + headerRow1, x[3 + i], y + headerRow1 + headerRow2);
+  }
+
+  // 表头文字
+  ctx.fillStyle = '#333';
+  ctx.font = 'bold 15px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const headMidY = y + (headerRow1 + headerRow2) / 2;
+  ctx.fillText('款号', (x[0] + x[1]) / 2, headMidY);
+  ctx.fillText('图片', (x[1] + x[2]) / 2, headMidY);
+  ctx.fillText('尺码与数量', (x[2] + x[6]) / 2, y + headerRow1 / 2);
+  ctx.fillText('超过几天未修改', (x[6] + x[7]) / 2, headMidY);
+
+  ctx.font = 'bold 14px sans-serif';
+  SIZES.forEach((size, i) => {
+    ctx.fillText(size, (x[2 + i] + x[3 + i]) / 2, y + headerRow1 + headerRow2 / 2);
+  });
+
+  y += headerRow1 + headerRow2;
+
+  // 数据行
+  items.forEach((item, index) => {
+    const rowTop = y + index * rowHeight;
+
+    // 单元格边框
+    for (let i = 0; i < 7; i++) {
+      strokeRect(x[i], rowTop, x[i + 1], rowTop + rowHeight);
+    }
+
+    const midY = rowTop + rowHeight / 2;
+
+    // 款号
+    ctx.fillStyle = '#222';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(item.style || '-', (x[0] + x[1]) / 2, midY);
+
+    // 图片
+    const img = loadedImgs[index];
+    if (img) {
+      const maxDraw = 52;
+      let w = img.width;
+      let h = img.height;
+      const ratio = Math.min(maxDraw / w, maxDraw / h);
+      w = w * ratio;
+      h = h * ratio;
+      const ix = (x[1] + x[2]) / 2 - w / 2;
+      const iy = midY - h / 2;
+      ctx.drawImage(img, ix, iy, w, h);
+    } else {
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.strokeRect((x[1] + x[2]) / 2 - 24, midY - 24, 48, 48);
+      ctx.fillStyle = '#bbb';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('无图', (x[1] + x[2]) / 2, midY);
+    }
+
+    // 数量
+    ctx.fillStyle = '#222';
+    ctx.font = '16px sans-serif';
+    SIZES.forEach((size, i) => {
+      const val = Number(item.qty[size]) || 0;
+      ctx.fillText(String(val), (x[2 + i] + x[3 + i]) / 2, midY);
+    });
+
+    // 天数
+    const days = calcDays(item.lastModified);
+    ctx.fillStyle = days >= WARN_DAYS ? '#cf1322' : '#222';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(`${days} 天`, (x[6] + x[7]) / 2, midY);
+  });
+
+  // 底部时间
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const timeStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  ctx.fillStyle = '#999';
+  ctx.font = '12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`生成时间：${timeStr}`, width / 2, height - 18);
+
+  // 输出图片
+  const dataUrl = canvas.toDataURL('image/png');
+  const preview = document.getElementById('exportPreview');
+  const downloadLink = document.getElementById('downloadLink');
+  preview.src = dataUrl;
+  downloadLink.href = dataUrl;
+  downloadLink.download = `款号尺码表_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.png`;
+  document.getElementById('imgModal').classList.remove('hidden');
+}
+
+function loadImage(src) {
+  return new Promise(resolve => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function closeModal() {
+  document.getElementById('imgModal').classList.add('hidden');
+}
+
+/* ---------- 备份 / 恢复 / 清空 ---------- */
+function exportBackup() {
+  const dataStr = JSON.stringify(items, null, 2);
+  const blob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `款号尺码备份_${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error('格式不对');
+      items = data.map(item => ({
+        id: item.id || 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        style: item.style || '',
+        img: item.img || '',
+        qty: {
+          M: Number(item.qty && item.qty.M) || 0,
+          L: Number(item.qty && item.qty.L) || 0,
+          XL: Number(item.qty && item.qty.XL) || 0,
+          XXL: Number(item.qty && item.qty.XXL) || 0
+        },
+        lastModified: item.lastModified || Date.now()
+      }));
+      saveData();
+      renderTable();
+      alert('导入成功');
+    } catch (err) {
+      alert('导入失败：不是有效的备份文件');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function clearAll() {
+  if (!confirm('确定清空全部记录吗？此操作不可恢复，建议先导出备份。')) return;
+  if (!confirm('再次确认：真的要清空吗？')) return;
+  items = [];
+  saveData();
+  renderTable();
+}
+
+/* ---------- 启动 ---------- */
+init();
+</script>
+</body>
+</html>
