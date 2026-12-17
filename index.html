@@ -8,356 +8,630 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    padding: 12px;
+    padding: 12px 12px 80px;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #f5f7fa;
-    color: #222;
+    background: linear-gradient(180deg, #f0f4f8 0%, #f8fafc 100%);
+    color: #1e293b;
   }
-  .app {
-    max-width: 980px;
-    margin: 0 auto;
-  }
-  h1 {
-    font-size: 18px;
-    margin: 6px 0 12px;
-    text-align: center;
-  }
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
+  .app { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 19px; margin: 4px 0 12px; text-align: center; font-weight: 700; color: #0f172a; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   button, .file-btn {
-    border: none;
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 14px;
-    cursor: pointer;
-    background: #1677ff;
-    color: #fff;
+    border: none; border-radius: 10px; padding: 9px 13px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    background: #2563eb; color: #fff;
+    box-shadow: 0 1px 2px rgba(37,99,235,.22);
   }
+  button:active { opacity: .8; }
   button.secondary, .file-btn.secondary {
-    background: #fff;
-    color: #333;
-    border: 1px solid #d9d9d9;
+    background: #fff; color: #334155; border: 1px solid #e2e8f0; box-shadow: none;
   }
-  button.danger {
-    background: #fff;
-    color: #d4380d;
-    border: 1px solid #ffccc7;
-  }
+  button.success { background: #16a34a; }
+  button.danger { background: #fff; color: #dc2626; border: 1px solid #fecaca; box-shadow: none; }
+  button.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
   .table-wrap {
-    background: #fff;
-    border-radius: 10px;
-    overflow-x: auto;
-    box-shadow: 0 1px 4px rgba(0,0,0,.06);
-    -webkit-overflow-scrolling: touch;
+    background: #fff; border-radius: 16px; overflow-x: auto;
+    box-shadow: 0 4px 16px rgba(15,23,42,.06);
+    -webkit-overflow-scrolling: touch; border: 1px solid #eef2f7;
   }
-  table {
-    width: 100%;
-    min-width: 560px;
-    border-collapse: collapse;
-    table-layout: fixed;
-  }
-  th, td {
-    border: 1px solid #e5e7eb;
-    text-align: center;
-    padding: 4px;
-    vertical-align: middle;
-  }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: fixed; }
+  th, td { border-bottom: 1px solid #eef2f7; text-align: center; padding: 6px 3px; vertical-align: middle; }
   th {
-    background: #fafafa;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.3;
-    padding: 6px 2px;
+    background: #f8fafc; font-size: 13px; font-weight: 600; color: #475569;
+    padding: 10px 2px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 2;
   }
-  .th-sub { font-weight: 400; color: #888; font-size: 11px; }
-  td { height: 68px; }
-  .col-style { width: 80px; }
-  .col-img { width: 82px; }
-  .col-size { width: 52px; }
-  .col-days { width: 105px; }
-  .col-op { width: 44px; }
+  .th-sub { font-weight: 400; color: #94a3b8; font-size: 11px; }
+  td { height: 72px; }
+  .col-style { width: 86px; }
+  .col-img { width: 86px; }
+  .col-size { width: 60px; }
+  .col-days { width: 108px; }
+  .col-op { width: 48px; }
 
   input.style-input {
-    width: 100%;
-    border: none;
-    background: transparent;
-    text-align: center;
-    font-size: 15px;
-    font-weight: 600;
-    outline: none;
-    padding: 6px 2px;
+    width: 100%; border: none; background: transparent; text-align: center;
+    font-size: 16px; font-weight: 600; outline: none; padding: 6px 2px; color: #0f172a;
   }
+  .qty-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   input.qty-input {
-    width: 100%;
-    border: 1px solid transparent;
-    background: #f8fafc;
-    border-radius: 6px;
-    text-align: center;
-    font-size: 15px;
-    outline: none;
-    padding: 8px 0;
+    width: 100%; max-width: 48px; border: 1px solid transparent; background: #f1f5f9;
+    border-radius: 7px; text-align: center; font-size: 15px; font-weight: 600;
+    outline: none; padding: 6px 0; color: #1e293b;
   }
-  input.qty-input:focus {
-    border-color: #1677ff;
-    background: #fff;
-  }
-  /* 隐藏数字输入上下箭头 */
+  input.qty-input:focus { border-color: #2563eb; background: #fff; }
   input[type=number]::-webkit-inner-spin-button,
-  input[type=number]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+  .qty-flag {
+    font-size: 11px; font-weight: 700; line-height: 1; min-height: 12px;
+    display: inline-block; padding: 1px 5px; border-radius: 4px;
   }
-  input[type=number] { -moz-appearance: textfield; }
+  .qty-flag.out { color: #dc2626; background: #fef2f2; }
+  .qty-flag.high { color: #16a34a; background: #f0fdf4; }
 
   .img-box {
-    width: 54px;
-    height: 54px;
-    margin: 0 auto;
-    border: 1px dashed #cbd5e1;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #94a3b8;
-    font-size: 12px;
-    cursor: pointer;
-    overflow: hidden;
-    background: #fafafa;
+    width: 52px; height: 52px; margin: 0 auto; border: 1.5px dashed #cbd5e1;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    color: #94a3b8; font-size: 11px; cursor: pointer; overflow: hidden; background: #f8fafc;
   }
-  .img-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .days-badge {
-    display: inline-block;
-    padding: 4px 8px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    background: #f0f5ff;
-    color: #1677ff;
-    white-space: nowrap;
+    display: inline-block; padding: 4px 9px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; background: #eff6ff; color: #2563eb; white-space: nowrap;
   }
-  .days-badge.warn {
-    background: #fff1f0;
-    color: #cf1322;
-  }
-  .del-btn {
-    background: transparent;
-    color: #999;
-    font-size: 20px;
-    padding: 4px 8px;
-  }
-  .tips {
-    margin-top: 10px;
-    font-size: 12px;
-    color: #888;
-    line-height: 1.6;
-  }
+  .days-badge.warn { background: #fef2f2; color: #dc2626; }
 
-  /* 生成图片弹窗 */
+  .del-btn {
+    background: transparent; color: #cbd5e1; font-size: 22px;
+    padding: 4px 8px; line-height: 1; border: none; cursor: pointer;
+  }
+  .del-btn:hover { color: #dc2626; }
+
+  .tips { margin-top: 12px; font-size: 12px; color: #94a3b8; line-height: 1.7; padding: 0 4px; }
+  .tips strong { color: #64748b; }
+
+  .sub-tabs {
+    display: flex; gap: 8px; margin-bottom: 12px;
+    background: #e2e8f0; padding: 4px; border-radius: 12px;
+  }
+  .sub-tab {
+    flex: 1; text-align: center; padding: 9px 6px; border-radius: 9px;
+    font-size: 14px; font-weight: 600; color: #64748b; cursor: pointer;
+  }
+  .sub-tab.active { background: #fff; color: #2563eb; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+  .panel {
+    background: #fff; border-radius: 14px; padding: 12px;
+    border: 1px solid #eef2f7; box-shadow: 0 2px 8px rgba(15,23,42,.04);
+    margin-bottom: 12px;
+  }
+  .panel-title {
+    font-weight: 700; font-size: 15px; color: #0f172a;
+    margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .date-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .date-bar input[type="date"] {
+    border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; font-size: 14px; outline: none;
+  }
+  .summary-line {
+    font-size: 13px; color: #475569; background: #f8fafc; border-radius: 8px;
+    padding: 8px 10px; margin-bottom: 10px; line-height: 1.6;
+  }
+  .summary-line strong { color: #0f172a; }
+
+  .day-row {
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; margin-bottom: 8px;
+    background: #fff;
+  }
+  .day-row.done { background: #f8fafc; opacity: .75; }
+  .day-row-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .day-row-top input.style { flex: 1; min-width: 70px; }
+  input.mini {
+    border: 1px solid #e2e8f0; border-radius: 7px; padding: 7px 5px;
+    font-size: 14px; outline: none; text-align: center; width: 100%; background: #fff;
+  }
+  input.style { text-align: left; font-weight: 600; }
+  .sizes-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+  .size-field label { display: block; font-size: 11px; color: #64748b; text-align: center; margin-bottom: 3px; }
+  .day-row-bottom { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .day-row-bottom input.note { flex: 1; min-width: 100px; text-align: left; }
+  .qty-calc { font-size: 11px; color: #16a34a; text-align: center; margin-top: 2px; min-height: 14px; }
+
+  .date-group {
+    border: 1px solid #eef2f7; border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+  }
+  .date-group-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; background: #f8fafc; cursor: pointer; font-weight: 600; font-size: 14px;
+  }
+  .date-group-head .meta { font-size: 12px; color: #64748b; font-weight: 400; }
+
+  .style-select-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .style-select-row select {
+    flex: 1; min-width: 140px; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 9px; font-size: 15px; outline: none; background: #fff; font-weight: 600;
+  }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .stat-box { background: #f8fafc; border-radius: 10px; padding: 9px 10px; }
+  .stat-box .k { font-size: 12px; color: #64748b; }
+  .stat-box .v { font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 2px; }
+
+  .style-history-table { width: 100%; min-width: 0; table-layout: auto; font-size: 13px; }
+  .style-history-table th, .style-history-table td { padding: 6px 3px; }
+  .style-history-table input { padding: 5px 2px; font-size: 13px; }
+
+  .status-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+  .status-tag.pending { background: #fff7ed; color: #c2410c; }
+  .status-tag.done { background: #f0fdf4; color: #15803d; }
+
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
+    border-top: 1px solid #e2e8f0; display: flex; max-width: 1040px; margin: 0 auto;
+  }
+  .nav-item {
+    flex: 1; text-align: center; padding: 10px 4px 9px;
+    font-size: 12px; color: #64748b; cursor: pointer; font-weight: 600;
+  }
+  .nav-item.active { color: #2563eb; }
+  .nav-item .ico { display: block; font-size: 19px; line-height: 1.2; }
+
   .modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 99;
+    position: fixed; inset: 0; background: rgba(15,23,42,.55);
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px; z-index: 99; backdrop-filter: blur(2px);
   }
   .modal.hidden { display: none; }
   .modal-content {
-    background: #fff;
-    border-radius: 12px;
-    padding: 12px;
-    max-width: 95vw;
-    max-height: 90vh;
-    overflow: auto;
-    text-align: center;
+    background: #fff; border-radius: 16px; padding: 14px;
+    max-width: 96vw; max-height: 92vh; overflow: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,.2); width: 560px;
   }
-  .modal-content p {
-    margin: 0 0 10px;
-    font-size: 14px;
-    color: #333;
-  }
+  .modal-content p { margin: 0 0 10px; font-size: 14px; color: #475569; }
   #exportPreview {
-    max-width: 100%;
-    max-height: 60vh;
-    display: block;
-    margin: 0 auto 12px;
-    border: 1px solid #eee;
+    max-width: 100%; max-height: 58vh; display: block;
+    margin: 0 auto 12px; border: 1px solid #eef2f7; border-radius: 8px;
   }
-  .modal-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-  }
+  .modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .modal-actions a {
-    text-decoration: none;
-    background: #1677ff;
-    color: #fff;
-    border-radius: 8px;
-    padding: 9px 14px;
-    font-size: 14px;
+    text-decoration: none; background: #2563eb; color: #fff;
+    border-radius: 10px; padding: 9px 15px; font-size: 14px; font-weight: 500;
   }
+  .scan-photo-wrap {
+    margin-bottom: 10px; text-align: center; background: #f8fafc;
+    border-radius: 10px; padding: 8px; border: 1px dashed #cbd5e1;
+  }
+  .scan-photo-wrap img { max-width: 100%; max-height: 240px; border-radius: 8px; display: block; margin: 0 auto; }
+  .scan-row { border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; margin-bottom: 8px; }
+  .scan-row-grid { display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); gap: 5px; }
+  .scan-row-grid input {
+    width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;
+    padding: 6px 3px; text-align: center; font-size: 14px; outline: none;
+  }
+
+  /* 备份弹窗 */
+  .backup-box {
+    background: #f8fafc; border-radius: 10px; padding: 10px;
+    border: 1px dashed #cbd5e1; margin-bottom: 10px;
+  }
+  .backup-box label {
+    display: block; font-size: 13px; color: #475569; margin-bottom: 6px; font-weight: 600;
+  }
+  .backup-textarea {
+    width: 100%; height: 110px; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 8px; font-size: 12px; outline: none; resize: vertical;
+    font-family: monospace; background: #fff;
+  }
+  .radio-row {
+    display: flex; gap: 14px; margin: 8px 0 12px; font-size: 13px; color: #334155;
+  }
+  .radio-row label { display: flex; align-items: center; gap: 4px; }
 </style>
 </head>
 <body>
 <div class="app">
-  <h1>电商款号尺码记录</h1>
+  <!-- 库存页 -->
+  <div id="page-inventory">
+    <h1>电商款号尺码记录</h1>
+    <div class="toolbar">
+      <button onclick="addRow()">＋ 新增款号</button>
+      <button onclick="generateTableImage()">生成表格图片</button>
+      <button class="secondary" onclick="openScanModal('inventory')">📷 扫描纸单</button>
+      <button class="secondary" onclick="exportBackup()">导出备份</button>
+      <button class="secondary" onclick="openBackupModal()">📥 导入备份</button>
+      <button class="danger" onclick="clearAll()">清空库存</button>
+    </div>
 
-  <div class="toolbar">
-    <button onclick="addRow()">+ 新增款号</button>
-    <button onclick="generateTableImage()">生成表格图片</button>
-    <button class="secondary" onclick="exportBackup()">导出备份</button>
-    <label class="file-btn secondary">
-      导入备份
-      <input type="file" accept=".json,application/json" hidden onchange="importBackup(event)">
-    </label>
-    <button class="danger" onclick="clearAll()">清空</button>
+    <div class="table-wrap">
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th rowspan="2" class="col-style">款号</th>
+            <th rowspan="2" class="col-img">图片</th>
+            <th colspan="4">尺码与数量</th>
+            <th rowspan="2" class="col-days">未改<br><span class="th-sub">(天)</span></th>
+            <th rowspan="2" class="col-op">删</th>
+          </tr>
+          <tr>
+            <th class="col-size">M</th>
+            <th class="col-size">L</th>
+            <th class="col-size">XL</th>
+            <th class="col-size">XXL</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="tips">
+      <strong>符号：</strong>数量为 0 显示 <span style="color:#dc2626">× 无货</span>；
+      数量 ≥ 50 显示 <span style="color:#16a34a">✔ 50+</span>。
+      修改内容后“未改天数”自动归 0，超 7 天标红。
+    </div>
   </div>
 
-  <div class="table-wrap">
-    <table id="dataTable">
-      <thead>
-        <tr>
-          <th rowspan="2" class="col-style">款号</th>
-          <th rowspan="2" class="col-img">图片</th>
-          <th colspan="4">尺码与数量</th>
-          <th rowspan="2" class="col-days">超过未改<br><span class="th-sub">(天)</span></th>
-          <th rowspan="2" class="col-op">删</th>
-        </tr>
-        <tr>
-          <th class="col-size">M</th>
-          <th class="col-size">L</th>
-          <th class="col-size">XL</th>
-          <th class="col-size">XXL</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
+  <!-- 来货登记页 -->
+  <div id="page-arrival" style="display:none;">
+    <h1>来货登记</h1>
+    <div class="toolbar">
+      <button class="secondary" onclick="exportBackup()">导出备份</button>
+      <button class="secondary" onclick="openBackupModal()">📥 导入备份</button>
+    </div>
+    <div class="sub-tabs">
+      <div class="sub-tab active" id="subtab-bydate" onclick="switchArrivalTab('bydate')">📅 按日期记（当天来几款）</div>
+      <div class="sub-tab" id="subtab-bystyle" onclick="switchArrivalTab('bystyle')">🔍 按款号查（几号来过货）</div>
+    </div>
 
-  <div class="tips">
-    提示：修改款号、图片或任意尺码数量后，未修改天数自动归 0；超过 7 天标红。图片会自动压缩后保存在本机浏览器。
+    <!-- 按日期 -->
+    <div id="arrival-bydate">
+      <div class="panel">
+        <div class="date-bar">
+          <span style="font-size:14px;font-weight:600;">来货日期：</span>
+          <input type="date" id="selectedDate" onchange="onDateChange(this.value)">
+          <button class="sm" onclick="setDateToday()">今天</button>
+          <button class="sm secondary" onclick="openScanModal('arrival')">📷 扫描纸单</button>
+        </div>
+        <div class="summary-line" id="daySummary"></div>
+        <div class="toolbar" style="margin-bottom:8px;">
+          <button class="sm" onclick="addArrivalForSelectedDate()">＋ 当天加一个款</button>
+          <button class="sm success" onclick="importDateToInventory(selectedDate)">当天全部入库</button>
+        </div>
+        <div id="dayRows"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">历史来货（按日期）</div>
+        <div id="dateHistory"></div>
+      </div>
+    </div>
+
+    <!-- 按款号 -->
+    <div id="arrival-bystyle" style="display:none;">
+      <div class="panel">
+        <div class="style-select-row">
+          <select id="styleSelect" onchange="onStyleSelectChange(this.value)"></select>
+          <button class="sm success" onclick="importStyleToInventory(selectedStyle)">该款全部入库</button>
+        </div>
+        <div id="styleStats"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">
+          <span id="styleHistoryTitle">来货日期明细</span>
+          <button class="sm" onclick="addArrivalForSelectedStyle()">＋ 给该款加一笔</button>
+        </div>
+        <div class="table-wrap" style="box-shadow:none;">
+          <table class="style-history-table" id="styleHistoryTable">
+            <thead>
+              <tr>
+                <th style="width:96px;">日期</th>
+                <th>M</th>
+                <th>L</th>
+                <th>XL</th>
+                <th>XXL</th>
+                <th>合计</th>
+                <th style="width:78px;">状态</th>
+                <th style="width:48px;">删</th>
+              </tr>
+            </thead>
+            <tbody id="styleHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- 图片预览弹窗 -->
+<!-- 底部导航 -->
+<div class="bottom-nav">
+  <div class="nav-item active" id="nav-inventory" onclick="switchPage('inventory')">
+    <span class="ico">📦</span>库存看板
+  </div>
+  <div class="nav-item" id="nav-arrival" onclick="switchPage('arrival')">
+    <span class="ico">🚚</span>来货登记
+  </div>
+</div>
+
+<!-- 生成图片弹窗 -->
 <div id="imgModal" class="modal hidden">
-  <div class="modal-content">
-    <p>图片已生成：手机可长按图片保存，电脑点“下载图片”</p>
+  <div class="modal-content" style="text-align:center;">
+    <p>图片已生成：手机可长按保存，电脑点“下载图片”</p>
     <img id="exportPreview" alt="表格图片">
     <div class="modal-actions">
       <a id="downloadLink" download="款号尺码表.png">下载图片</a>
-      <button class="secondary" onclick="closeModal()">关闭</button>
+      <button class="secondary" onclick="closeModal('imgModal')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 扫描弹窗 -->
+<div id="scanModal" class="modal hidden">
+  <div class="modal-content">
+    <p><strong>扫描纸单</strong>：拍照/选图后尝试识别数字，可对照照片手动修改再导入。</p>
+    <div class="scan-photo-wrap">
+      <input id="scanFile" type="file" accept="image/*" capture="environment" onchange="handleScanPhoto(event)">
+      <div id="scanPhotoPreview" style="color:#94a3b8;font-size:13px;padding:8px;">点击选择照片或拍照</div>
+    </div>
+    <div class="modal-actions" style="margin-bottom:10px;">
+      <button class="secondary" onclick="addScanRow()">＋ 手动加一行</button>
+      <button class="secondary" onclick="runOcrOnScanPhoto()">尝试识别照片数字</button>
+    </div>
+    <div id="scanRows"></div>
+    <div class="modal-actions">
+      <button class="success" onclick="commitScanRows()">确认导入到当前页</button>
+      <button class="secondary" onclick="closeModal('scanModal')">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 导入备份弹窗 -->
+<div id="backupModal" class="modal hidden">
+  <div class="modal-content">
+    <p><strong>📥 导入备份</strong>：支持你之前导出的 JSON 文件（旧版数组格式、新版格式都行）。</p>
+
+    <div class="backup-box">
+      <label>方式1：选择备份文件（.json）</label>
+      <input id="backupFileInput" type="file" accept="*/*" onchange="handleBackupFile(event)" style="width:100%;font-size:13px;">
+      <div style="font-size:12px;color:#94a3b8;margin-top:6px;">
+        提示：安卓/微信里如果选不到文件，可用下面“粘贴备份内容”。
+      </div>
+    </div>
+
+    <div class="backup-box">
+      <label>方式2：粘贴备份内容（选文件后也会自动填到这里）</label>
+      <textarea id="backupTextarea" class="backup-textarea" placeholder="把 .json 文件里的内容粘贴到这里..."></textarea>
+    </div>
+
+    <div class="radio-row">
+      <label><input type="radio" name="importMode" value="overwrite" checked> 覆盖导入（清空后恢复）</label>
+      <label><input type="radio" name="importMode" value="merge"> 合并导入（同款去重补充）</label>
+    </div>
+
+    <div class="toolbar" style="margin-bottom:10px;">
+      <button class="secondary" onclick="fillYesterdayBackup()">载入昨天16款备份内容</button>
+      <button class="success" onclick="confirmImportBackup()">确认导入</button>
+    </div>
+
+    <div class="modal-actions">
+      <button class="secondary" onclick="closeModal('backupModal')">关闭</button>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = 'ec_size_tracker_v1';
+const STORAGE_INV = 'ec_size_tracker_v2';
+const LEGACY_INV = 'ec_size_tracker_v1';
+const STORAGE_ARRIVAL = 'ec_arrival_log_v1';
 const WARN_DAYS = 7;
 const SIZES = ['M', 'L', 'XL', 'XXL'];
+const HIGH_QTY = 50;
+
 let items = [];
+let arrivals = [];
+let currentPage = 'inventory';
+let arrivalTab = 'bydate';
+let selectedDate = todayStr();
+let selectedStyle = '';
+let scanTarget = 'inventory';
+let scanPhotoData = '';
+let scanRowsData = [];
+
+/* 你昨天那份16个款号的备份数据 */
+const YESTERDAY_BACKUP = [
+  {"id":"id_1797408731263_1u4g","style":"608","img":"","qty":{"M":1,"L":41,"XL":83,"XXL":75},"lastModified":1797430410861},
+  {"id":"id_1797408731869_pmh6","style":"623","img":"","qty":{"M":5,"L":5,"XL":5,"XXL":1},"lastModified":1797430464465},
+  {"id":"id_1797419116240_ds1w","style":"624","img":"","qty":{"M":32,"L":100,"XL":100,"XXL":100},"lastModified":1797430628650},
+  {"id":"id_1797419116380_c5gr","style":"317","img":"","qty":{"M":27,"L":22,"XL":50,"XXL":49},"lastModified":1797430688468},
+  {"id":"id_1797419116530_93aa","style":"713","img":"","qty":{"M":2,"L":25,"XL":22,"XXL":66},"lastModified":1797430728675},
+  {"id":"id_1797419133112_40jb","style":"701","img":"","qty":{"M":3,"L":19,"XL":14,"XXL":59},"lastModified":1797430784583},
+  {"id":"id_1797419135360_59ad","style":"715","img":"","qty":{"M":35,"L":28,"XL":77,"XXL":68},"lastModified":1797430837203},
+  {"id":"id_1797419137495_sgmg","style":"627","img":"","qty":{"M":25,"L":69,"XL":82,"XXL":87},"lastModified":1797430902084},
+  {"id":"id_1797419139541_lrhj","style":"313","img":"","qty":{"M":12,"L":33,"XL":90,"XXL":35},"lastModified":1797430950191},
+  {"id":"id_1797419140839_ufkl","style":"615","img":"","qty":{"M":88,"L":37,"XL":100,"XXL":97},"lastModified":1797431005488},
+  {"id":"id_1797419142094_l8ge","style":"625","img":"","qty":{"M":2,"L":2,"XL":2,"XXL":19},"lastModified":1797431027616},
+  {"id":"id_1797419143335_f9m5","style":"626","img":"","qty":{"M":12,"L":3,"XL":39,"XXL":37},"lastModified":1797431056390},
+  {"id":"id_1797431064408_qpgf","style":"320","img":"","qty":{"M":0,"L":0,"XL":0,"XXL":0},"lastModified":1797431083567},
+  {"id":"id_1797431096036_nspb","style":"416","img":"","qty":{"M":8,"L":0,"XL":28,"XXL":0},"lastModified":1797431123218},
+  {"id":"id_1797431129755_mu49","style":"710","img":"","qty":{"M":0,"L":0,"XL":10,"XXL":35},"lastModified":1797431149208},
+  {"id":"id_1797431130946_xi8u","style":"706","img":"","qty":{"M":0,"L":2,"XL":50,"XXL":70},"lastModified":1797431164942}
+];
+
+/* ---------- 工具 ---------- */
+function todayStr() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function formatDateCN(dateStr) {
+  if (!dateStr) return '';
+  const parts = dateStr.split('-');
+  if (parts.length !== 3) return dateStr;
+  return `${parseInt(parts[1], 10)}月${parseInt(parts[2], 10)}日`;
+}
+
+function parseQtyExpr(val) {
+  if (typeof val === 'number') return Math.max(0, Math.floor(val) || 0);
+  if (val == null) return 0;
+  let s = String(val).trim().replace(/＋/g, '+').replace(/\s+/g, '');
+  if (!s) return 0;
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  if (/^\d+(\+\d+)+$/.test(s)) {
+    return s.split('+').reduce((sum, n) => sum + (parseInt(n, 10) || 0), 0);
+  }
+  const digits = s.match(/\d+/g);
+  if (digits && digits.length) {
+    return digits.reduce((sum, n) => sum + (parseInt(n, 10) || 0), 0);
+  }
+  return 0;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
 
 /* ---------- 初始化 ---------- */
 function init() {
-  const raw = localStorage.getItem(STORAGE_KEY);
+  let raw = localStorage.getItem(STORAGE_INV);
+  if (!raw) raw = localStorage.getItem(LEGACY_INV);
   if (raw) {
-    try {
-      items = JSON.parse(raw);
-    } catch (e) {
-      items = [];
-    }
+    try { items = JSON.parse(raw); } catch (e) { items = []; }
   }
   if (!Array.isArray(items) || items.length === 0) {
-    // 默认给你手绘图里的两条示例
     const now = Date.now();
     items = [
+      { id: 'sample_701', style: '701', img: '', qty: { M: 6, L: 1, XL: 3, XXL: 2 }, lastModified: now },
+      { id: 'sample_301', style: '301', img: '', qty: { M: 0, L: 0, XL: 1, XXL: 0 }, lastModified: now - 7 * 86400000 }
+    ];
+    saveInventory();
+  }
+
+  try {
+    const aRaw = localStorage.getItem(STORAGE_ARRIVAL);
+    arrivals = aRaw ? JSON.parse(aRaw) : [];
+    if (!Array.isArray(arrivals)) arrivals = [];
+  } catch (e) { arrivals = []; }
+
+  arrivals = arrivals.map(normalizeArrival);
+
+  if (arrivals.length === 0) {
+    arrivals = [
       {
-        id: 'sample_701',
-        style: '701',
-        img: '',
-        qty: { M: 6, L: 1, XL: 3, XXL: 2 },
-        lastModified: now
-      },
-      {
-        id: 'sample_301',
-        style: '301',
-        img: '',
-        qty: { M: 0, L: 0, XL: 1, XXL: 0 },
-        lastModified: now - 7 * 86400000
+        id: 'arr_s1',
+        date: todayStr(),
+        style: '313',
+        qty: { M: 51, L: 92, XL: 0, XXL: 51 },
+        qtyRaw: { M: '51', L: '92', XL: '', XXL: '51' },
+        note: '示例',
+        status: 'pending',
+        createdAt: Date.now()
       }
     ];
-    saveData();
+    saveArrivals();
   }
-  renderTable();
+
+  const styles = getAllArrivalStyles();
+  selectedStyle = styles[0] || '';
+
+  renderInventory();
+  renderArrivalPage();
 }
 
-/* ---------- 保存 ---------- */
-function saveData() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  } catch (e) {
-    alert('本地保存失败：可能是图片过多导致容量超限，请删除部分图片或先导出备份。');
-    console.error(e);
-  }
+function normalizeArrival(a) {
+  const qtyRaw = a.qtyRaw || {};
+  const qty = { M: 0, L: 0, XL: 0, XXL: 0 };
+  SIZES.forEach(s => {
+    if (qtyRaw[s] != null && qtyRaw[s] !== '') {
+      qty[s] = parseQtyExpr(qtyRaw[s]);
+    } else {
+      qty[s] = Number(a.qty && a.qty[s]) || 0;
+      qtyRaw[s] = (a.qty && a.qty[s] != null) ? String(a.qty[s]) : '';
+    }
+  });
+  return {
+    id: a.id || 'arr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    date: a.date || todayStr(),
+    style: (a.style || '').trim(),
+    qty,
+    qtyRaw,
+    note: a.note || '',
+    status: a.status === 'done' ? 'done' : 'pending',
+    createdAt: a.createdAt || Date.now(),
+    importedAt: a.importedAt || null
+  };
 }
 
-/* ---------- 天数计算 ---------- */
+function saveInventory() {
+  try { localStorage.setItem(STORAGE_INV, JSON.stringify(items)); }
+  catch (e) { alert('库存保存失败：图片可能过多，请先导出备份。'); }
+}
+function saveArrivals() {
+  try { localStorage.setItem(STORAGE_ARRIVAL, JSON.stringify(arrivals)); }
+  catch (e) { alert('来货记录保存失败，请先导出备份。'); }
+}
+
+/* ---------- 页面切换 ---------- */
+function switchPage(page) {
+  currentPage = page;
+  document.getElementById('page-inventory').style.display = page === 'inventory' ? 'block' : 'none';
+  document.getElementById('page-arrival').style.display = page === 'arrival' ? 'block' : 'none';
+  document.getElementById('nav-inventory').classList.toggle('active', page === 'inventory');
+  document.getElementById('nav-arrival').classList.toggle('active', page === 'arrival');
+}
+
+function switchArrivalTab(tab) {
+  arrivalTab = tab;
+  document.getElementById('subtab-bydate').classList.toggle('active', tab === 'bydate');
+  document.getElementById('subtab-bystyle').classList.toggle('active', tab === 'bystyle');
+  document.getElementById('arrival-bydate').style.display = tab === 'bydate' ? 'block' : 'none';
+  document.getElementById('arrival-bystyle').style.display = tab === 'bystyle' ? 'block' : 'none';
+  renderArrivalPage();
+}
+
+function renderArrivalPage() {
+  if (arrivalTab === 'bydate') renderByDate();
+  else renderByStyle();
+}
+
+/* ---------- 库存页逻辑 ---------- */
 function calcDays(ts) {
   return Math.max(0, Math.floor((Date.now() - ts) / 86400000));
 }
-
 function daysBadgeHtml(ts) {
   const d = calcDays(ts);
   return `<span class="days-badge ${d >= WARN_DAYS ? 'warn' : ''}">${d} 天</span>`;
 }
 
-/* ---------- 渲染表格 ---------- */
-function renderTable() {
+function renderInventory() {
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = '';
-
   items.forEach(item => {
     const tr = document.createElement('tr');
     tr.dataset.id = item.id;
 
-    // 款号
     const tdStyle = document.createElement('td');
     const styleInput = document.createElement('input');
     styleInput.className = 'style-input';
     styleInput.type = 'text';
     styleInput.value = item.style || '';
     styleInput.placeholder = '款号';
-    styleInput.oninput = e => {
-      item.style = e.target.value;
-      touchItem(item);
-    };
+    styleInput.oninput = e => { item.style = e.target.value; touchInventory(item); };
     tdStyle.appendChild(styleInput);
     tr.appendChild(tdStyle);
 
-    // 图片
     const tdImg = document.createElement('td');
     const imgLabel = document.createElement('label');
     imgLabel.className = 'img-box';
-    imgLabel.title = '点击上传/拍照';
     if (item.img) {
       const img = document.createElement('img');
       img.src = item.img;
       imgLabel.appendChild(img);
     } else {
       const span = document.createElement('span');
-      span.textContent = '+图';
+      span.textContent = '＋图';
       imgLabel.appendChild(span);
     }
     const fileInput = document.createElement('input');
@@ -368,21 +642,20 @@ function renderTable() {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       try {
-        const dataUrl = await compressImage(file, 160);
-        item.img = dataUrl;
-        touchItem(item);
-        renderTable();
-      } catch (err) {
-        alert('图片处理失败，请换一张试试');
-      }
+        item.img = await compressImage(file, 160);
+        touchInventory(item);
+        renderInventory();
+      } catch (err) { alert('图片处理失败'); }
     };
     imgLabel.appendChild(fileInput);
     tdImg.appendChild(imgLabel);
     tr.appendChild(tdImg);
 
-    // M/L/XL/XXL 数量
     SIZES.forEach(size => {
       const td = document.createElement('td');
+      const cell = document.createElement('div');
+      cell.className = 'qty-cell';
+
       const input = document.createElement('input');
       input.className = 'qty-input';
       input.type = 'number';
@@ -393,32 +666,34 @@ function renderTable() {
       input.oninput = e => {
         const val = Math.max(0, parseInt(e.target.value || '0', 10) || 0);
         item.qty[size] = val;
-        touchItem(item);
+        touchInventory(item);
+        updateQtyFlag(td, size, item);
       };
-      input.onblur = e => {
-        e.target.value = item.qty[size];
-      };
-      td.appendChild(input);
+      input.onblur = e => { e.target.value = item.qty[size]; };
+
+      const flag = document.createElement('span');
+      flag.className = 'qty-flag';
+      cell.appendChild(input);
+      cell.appendChild(flag);
+      td.appendChild(cell);
       tr.appendChild(td);
+      updateQtyFlag(td, size, item);
     });
 
-    // 未修改天数
     const tdDays = document.createElement('td');
     tdDays.className = 'days-cell';
     tdDays.innerHTML = daysBadgeHtml(item.lastModified);
     tr.appendChild(tdDays);
 
-    // 删除
     const tdOp = document.createElement('td');
     const delBtn = document.createElement('button');
     delBtn.className = 'del-btn';
     delBtn.textContent = '×';
-    delBtn.title = '删除';
     delBtn.onclick = () => {
       if (confirm(`确定删除款号「${item.style || '未填'}」吗？`)) {
         items = items.filter(x => x.id !== item.id);
-        saveData();
-        renderTable();
+        saveInventory();
+        renderInventory();
       }
     };
     tdOp.appendChild(delBtn);
@@ -428,13 +703,26 @@ function renderTable() {
   });
 }
 
-/* ---------- 修改归零逻辑 ---------- */
-function touchItem(item) {
-  item.lastModified = Date.now();
-  saveData();
-  updateRowDays(item.id);
+function updateQtyFlag(td, size, item) {
+  const flag = td.querySelector('.qty-flag');
+  const qty = Number(item.qty[size]) || 0;
+  if (qty === 0) {
+    flag.className = 'qty-flag out';
+    flag.textContent = '× 无货';
+  } else if (qty >= HIGH_QTY) {
+    flag.className = 'qty-flag high';
+    flag.textContent = '✔ 50+';
+  } else {
+    flag.className = 'qty-flag';
+    flag.textContent = '';
+  }
 }
 
+function touchInventory(item) {
+  item.lastModified = Date.now();
+  saveInventory();
+  updateRowDays(item.id);
+}
 function updateRowDays(id) {
   const item = items.find(x => x.id === id);
   const tr = document.querySelector(`tr[data-id="${id}"]`);
@@ -443,57 +731,372 @@ function updateRowDays(id) {
   if (cell) cell.innerHTML = daysBadgeHtml(item.lastModified);
 }
 
-// 每分钟刷新一次天数（跨天时自动变化）
-setInterval(() => {
-  document.querySelectorAll('tr[data-id]').forEach(tr => {
-    const item = items.find(x => x.id === tr.dataset.id);
-    if (item) {
-      const cell = tr.querySelector('.days-cell');
-      if (cell) cell.innerHTML = daysBadgeHtml(item.lastModified);
-    }
-  });
-}, 60000);
-
-/* ---------- 新增行 ---------- */
 function addRow() {
   const item = {
     id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    style: '',
-    img: '',
-    qty: { M: 0, L: 0, XL: 0, XXL: 0 },
+    style: '', img: '', qty: { M: 0, L: 0, XL: 0, XXL: 0 },
     lastModified: Date.now()
   };
   items.push(item);
-  saveData();
-  renderTable();
-  // 滚动到新行并聚焦款号
-  const tr = document.querySelector(`tr[data-id="${item.id}"]`);
-  if (tr) {
-    tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    const input = tr.querySelector('.style-input');
-    if (input) input.focus();
-  }
+  saveInventory();
+  renderInventory();
 }
 
-/* ---------- 图片压缩 ---------- */
+/* ---------- 来货公共 ---------- */
+function getAllArrivalStyles() {
+  const set = new Set();
+  arrivals.forEach(a => { if (a.style) set.add(a.style); });
+  items.forEach(i => { if (i.style) set.add(i.style); });
+  return Array.from(set).sort((a, b) => String(a).localeCompare(String(b), 'zh-CN', { numeric: true }));
+}
+
+function findArrival(id) { return arrivals.find(x => x.id === id); }
+
+/* ---------- 来货：按日期 ---------- */
+function onDateChange(val) {
+  selectedDate = val || todayStr();
+  renderByDate();
+}
+function setDateToday() {
+  selectedDate = todayStr();
+  document.getElementById('selectedDate').value = selectedDate;
+  renderByDate();
+}
+
+function addArrivalForSelectedDate() {
+  arrivals.push(normalizeArrival({
+    id: 'arr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    date: selectedDate || todayStr(),
+    style: '',
+    qty: { M: 0, L: 0, XL: 0, XXL: 0 },
+    qtyRaw: { M: '', L: '', XL: '', XXL: '' },
+    note: '',
+    status: 'pending',
+    createdAt: Date.now()
+  }));
+  saveArrivals();
+  renderByDate();
+}
+
+function renderByDate() {
+  const dateInput = document.getElementById('selectedDate');
+  if (dateInput) dateInput.value = selectedDate;
+
+  const dayItems = arrivals
+    .filter(a => a.date === selectedDate)
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+  const sumQty = { M: 0, L: 0, XL: 0, XXL: 0 };
+  dayItems.forEach(a => SIZES.forEach(s => { sumQty[s] += Number(a.qty[s]) || 0; }));
+  const total = SIZES.reduce((s, k) => s + sumQty[k], 0);
+  const pendingCount = dayItems.filter(a => a.status !== 'done').length;
+
+  document.getElementById('daySummary').innerHTML =
+    `<strong>${formatDateCN(selectedDate)}</strong> 共 <strong>${dayItems.length}</strong> 个款，` +
+    `合计 <strong>${total}</strong> 件（M:${sumQty.M} L:${sumQty.L} XL:${sumQty.XL} XXL:${sumQty.XXL}），` +
+    `待入库 <strong>${pendingCount}</strong> 个`;
+
+  const rowsBox = document.getElementById('dayRows');
+  if (!dayItems.length) {
+    rowsBox.innerHTML = `<div style="color:#94a3b8;font-size:13px;padding:8px 0;text-align:center;">这天还没有记录，点“当天加一个款”开始登记</div>`;
+  } else {
+    rowsBox.innerHTML = '';
+    dayItems.forEach(arr => rowsBox.appendChild(buildDayRow(arr)));
+  }
+
+  const groups = {};
+  arrivals.forEach(a => {
+    if (!groups[a.date]) groups[a.date] = [];
+    groups[a.date].push(a);
+  });
+  const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+  const historyBox = document.getElementById('dateHistory');
+
+  if (!dates.length) {
+    historyBox.innerHTML = `<div style="color:#94a3b8;font-size:13px;text-align:center;padding:8px;">暂无历史来货</div>`;
+    return;
+  }
+
+  historyBox.innerHTML = dates.map(date => {
+    const list = groups[date];
+    const stylesText = list.map(x => x.style || '未填').join('、');
+    return `
+      <div class="date-group">
+        <div class="date-group-head" onclick="onDateChange('${date}')">
+          <span>${formatDateCN(date)} <span class="meta">（${list.length}个款：${escapeHtml(stylesText)}）</span></span>
+          <span class="meta">点击查看 ›</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function buildDayRow(arr) {
+  const div = document.createElement('div');
+  div.className = 'day-row' + (arr.status === 'done' ? ' done' : '');
+  div.dataset.id = arr.id;
+
+  div.innerHTML = `
+    <div class="day-row-top">
+      <input class="mini style" type="text" placeholder="款号" value="${escapeAttr(arr.style)}"
+        ${arr.status === 'done' ? 'disabled' : ''}
+        oninput="onArrivalStyleInput('${arr.id}', this.value)">
+      <span class="status-tag ${arr.status === 'done' ? 'done' : 'pending'}">
+        ${arr.status === 'done' ? '已入库' : '待入库'}
+      </span>
+    </div>
+    <div class="sizes-4">
+      ${SIZES.map(s => `
+        <div class="size-field">
+          <label>${s}</label>
+          <input class="mini" type="text" inputmode="numeric" placeholder="0或80+13"
+            value="${escapeAttr(arr.qtyRaw[s] != null ? arr.qtyRaw[s] : (arr.qty[s] || ''))}"
+            ${arr.status === 'done' ? 'disabled' : ''}
+            oninput="onArrivalQtyInput('${arr.id}','${s}', this.value)">
+          <div class="qty-calc" id="calc_${arr.id}_${s}">${qtyCalcHint(arr, s)}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="day-row-bottom">
+      <input class="mini note" type="text" placeholder="备注/供应商" value="${escapeAttr(arr.note)}"
+        ${arr.status === 'done' ? 'disabled' : ''}
+        oninput="onArrivalNoteInput('${arr.id}', this.value)">
+      ${arr.status !== 'done'
+        ? `<button class="sm success" onclick="importArrivalToInventory('${arr.id}')">入库</button>`
+        : ''}
+      <button class="sm danger" onclick="deleteArrival('${arr.id}')">删</button>
+    </div>
+  `;
+  return div;
+}
+
+function qtyCalcHint(arr, size) {
+  const raw = arr.qtyRaw[size];
+  if (raw && String(raw).includes('+')) return `= ${arr.qty[size]}`;
+  return '';
+}
+
+function onArrivalStyleInput(id, val) {
+  const arr = findArrival(id);
+  if (!arr || arr.status === 'done') return;
+  arr.style = val.trim();
+  saveArrivals();
+}
+function onArrivalQtyInput(id, size, val) {
+  const arr = findArrival(id);
+  if (!arr || arr.status === 'done') return;
+  arr.qtyRaw[size] = val;
+  arr.qty[size] = parseQtyExpr(val);
+  saveArrivals();
+  const hint = document.getElementById(`calc_${id}_${size}`);
+  if (hint) hint.textContent = qtyCalcHint(arr, size);
+}
+function onArrivalNoteInput(id, val) {
+  const arr = findArrival(id);
+  if (!arr || arr.status === 'done') return;
+  arr.note = val;
+  saveArrivals();
+}
+function deleteArrival(id) {
+  if (!confirm('确定删除这条来货记录吗？')) return;
+  arrivals = arrivals.filter(x => x.id !== id);
+  saveArrivals();
+  renderArrivalPage();
+}
+
+function applyArrivalToInventory(arr) {
+  const style = (arr.style || '').trim();
+  if (!style) return false;
+  const total = SIZES.reduce((s, k) => s + (Number(arr.qty[k]) || 0), 0);
+  if (total <= 0) return false;
+
+  let inv = items.find(x => (x.style || '').trim() === style);
+  if (inv) {
+    SIZES.forEach(s => {
+      inv.qty[s] = (Number(inv.qty[s]) || 0) + (Number(arr.qty[s]) || 0);
+    });
+    inv.lastModified = Date.now();
+  } else {
+    items.push({
+      id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      style,
+      img: '',
+      qty: {
+        M: Number(arr.qty.M) || 0,
+        L: Number(arr.qty.L) || 0,
+        XL: Number(arr.qty.XL) || 0,
+        XXL: Number(arr.qty.XXL) || 0
+      },
+      lastModified: Date.now()
+    });
+  }
+  arr.status = 'done';
+  arr.importedAt = Date.now();
+  return true;
+}
+
+function importArrivalToInventory(id) {
+  const arr = findArrival(id);
+  if (!arr || arr.status === 'done') return;
+  if (!arr.style) { alert('请先填写款号'); return; }
+  const total = SIZES.reduce((s, k) => s + (Number(arr.qty[k]) || 0), 0);
+  if (total <= 0) { alert('数量不能全为 0'); return; }
+  applyArrivalToInventory(arr);
+  saveInventory();
+  saveArrivals();
+  renderInventory();
+  renderArrivalPage();
+  alert(`款号 ${arr.style} 已入库`);
+}
+
+function importDateToInventory(date) {
+  const list = arrivals.filter(a => a.date === date && a.status !== 'done');
+  if (!list.length) { alert('这天没有待入库记录'); return; }
+  if (!confirm(`确定把 ${formatDateCN(date)} 的 ${list.length} 条待入库记录全部入库吗？`)) return;
+  let ok = 0, skip = 0;
+  list.forEach(arr => {
+    if (applyArrivalToInventory(arr)) ok++; else skip++;
+  });
+  saveInventory();
+  saveArrivals();
+  renderInventory();
+  renderArrivalPage();
+  alert(`已入库 ${ok} 条${skip ? `，跳过 ${skip} 条（款号或数量为空）` : ''}`);
+}
+
+/* ---------- 来货：按款号 ---------- */
+function onStyleSelectChange(val) {
+  selectedStyle = val;
+  renderByStyle();
+}
+
+function addArrivalForSelectedStyle() {
+  if (!selectedStyle) { alert('请先选择款号'); return; }
+  arrivals.push(normalizeArrival({
+    id: 'arr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    date: todayStr(),
+    style: selectedStyle,
+    qty: { M: 0, L: 0, XL: 0, XXL: 0 },
+    qtyRaw: { M: '', L: '', XL: '', XXL: '' },
+    note: '',
+    status: 'pending',
+    createdAt: Date.now()
+  }));
+  saveArrivals();
+  renderByStyle();
+}
+
+function renderByStyle() {
+  const styles = getAllArrivalStyles();
+  const select = document.getElementById('styleSelect');
+  if (!selectedStyle || !styles.includes(selectedStyle)) {
+    selectedStyle = styles[0] || '';
+  }
+  select.innerHTML = styles.length
+    ? styles.map(s => `<option value="${escapeAttr(s)}" ${s === selectedStyle ? 'selected' : ''}>款号 ${escapeHtml(s)}</option>`).join('')
+    : `<option value="">暂无款号</option>`;
+
+  const statsBox = document.getElementById('styleStats');
+  const tbody = document.getElementById('styleHistoryBody');
+  const title = document.getElementById('styleHistoryTitle');
+
+  if (!selectedStyle) {
+    statsBox.innerHTML = `<div style="color:#94a3b8;font-size:13px;">暂无来货记录</div>`;
+    title.textContent = '来货日期明细';
+    tbody.innerHTML = '';
+    return;
+  }
+
+  const list = arrivals
+    .filter(a => (a.style || '').trim() === selectedStyle)
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+
+  title.textContent = `款号 ${selectedStyle} 来货日期明细`;
+
+  const sum = { M: 0, L: 0, XL: 0, XXL: 0 };
+  list.forEach(a => SIZES.forEach(s => { sum[s] += Number(a.qty[s]) || 0; }));
+  const total = SIZES.reduce((s, k) => s + sum[k], 0);
+  const firstDate = list.length ? formatDateCN(list[list.length - 1].date) : '-';
+  const lastDate = list.length ? formatDateCN(list[0].date) : '-';
+
+  statsBox.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-box"><div class="k">来货次数</div><div class="v">${list.length} 次</div></div>
+      <div class="stat-box"><div class="k">累计来货总数</div><div class="v">${total} 件</div></div>
+      <div class="stat-box"><div class="k">各尺码累计</div><div class="v" style="font-size:13px;">M:${sum.M} / L:${sum.L} / XL:${sum.XL} / XXL:${sum.XXL}</div></div>
+      <div class="stat-box"><div class="k">时间范围</div><div class="v" style="font-size:13px;">${firstDate} ～ ${lastDate}</div></div>
+    </div>
+  `;
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="color:#94a3b8;padding:16px;">该款暂无来货记录</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = '';
+  list.forEach(arr => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input class="mini" type="date" value="${arr.date}" ${arr.status === 'done' ? 'disabled' : ''} onchange="onHistoryDateChange('${arr.id}', this.value)"></td>
+      ${SIZES.map(s => `
+        <td><input class="mini" type="text" inputmode="numeric" value="${escapeAttr(arr.qtyRaw[s] != null ? arr.qtyRaw[s] : (arr.qty[s] || ''))}"
+          ${arr.status === 'done' ? 'disabled' : ''}
+          oninput="onArrivalQtyInput('${arr.id}','${s}', this.value); updateStyleHistoryRow('${arr.id}')"></td>
+      `).join('')}
+      <td id="total_${arr.id}" style="font-weight:600;">${SIZES.reduce((sum, k) => sum + (Number(arr.qty[k]) || 0), 0)}</td>
+      <td>
+        <span class="status-tag ${arr.status === 'done' ? 'done' : 'pending'}">
+          ${arr.status === 'done' ? '已入库' : '待入库'}
+        </span>
+        ${arr.status !== 'done' ? `<br><button class="sm success" style="margin-top:4px;" onclick="importArrivalToInventory('${arr.id}')">入库</button>` : ''}
+      </td>
+      <td><button class="del-btn" onclick="deleteArrival('${arr.id}')">×</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function onHistoryDateChange(id, val) {
+  const arr = findArrival(id);
+  if (!arr || arr.status === 'done') return;
+  arr.date = val || todayStr();
+  saveArrivals();
+  renderByStyle();
+}
+function updateStyleHistoryRow(id) {
+  const arr = findArrival(id);
+  const td = document.getElementById(`total_${id}`);
+  if (arr && td) td.textContent = SIZES.reduce((sum, k) => sum + (Number(arr.qty[k]) || 0), 0);
+}
+function importStyleToInventory(style) {
+  if (!style) { alert('请先选择款号'); return; }
+  const list = arrivals.filter(a => (a.style || '').trim() === style && a.status !== 'done');
+  if (!list.length) { alert('该款没有待入库记录'); return; }
+  if (!confirm(`确定把款号 ${style} 的 ${list.length} 条待入库记录全部入库吗？`)) return;
+  let ok = 0, skip = 0;
+  list.forEach(arr => {
+    if (applyArrivalToInventory(arr)) ok++; else skip++;
+  });
+  saveInventory();
+  saveArrivals();
+  renderInventory();
+  renderByStyle();
+  alert(`款号 ${style} 已入库 ${ok} 条${skip ? `，跳过 ${skip} 条空数量` : ''}`);
+}
+
+/* ---------- 图片压缩 / 生成表格图 ---------- */
 function compressImage(file, maxSize = 160) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = e => {
       const img = new Image();
       img.onload = () => {
-        let w = img.width;
-        let h = img.height;
-        if (w >= h) {
-          if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
-        } else {
-          if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
-        }
+        let w = img.width, h = img.height;
+        if (w >= h) { if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; } }
+        else { if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; } }
         const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
         resolve(canvas.toDataURL('image/jpeg', 0.75));
       };
       img.onerror = reject;
@@ -502,159 +1105,6 @@ function compressImage(file, maxSize = 160) {
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
-}
-
-/* ---------- 生成表格图片 ---------- */
-async function generateTableImage() {
-  if (items.length === 0) {
-    alert('还没有数据，请先新增款号');
-    return;
-  }
-
-  // 预加载图片
-  const loadedImgs = await Promise.all(
-    items.map(item => loadImage(item.img))
-  );
-
-  const scale = 2;
-  const width = 620;
-  const paddingX = 30;
-  const titleArea = 54;
-  const headerRow1 = 44;
-  const headerRow2 = 40;
-  const rowHeight = 76;
-  const footerHeight = 36;
-  const height = titleArea + headerRow1 + headerRow2 + items.length * rowHeight + footerHeight + 24;
-
-  const canvas = document.createElement('canvas');
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  const ctx = canvas.getContext('2d');
-  ctx.scale(scale, scale);
-
-  // 背景
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, width, height);
-
-  // 标题
-  ctx.fillStyle = '#222';
-  ctx.font = 'bold 20px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('电商款号尺码数量表', width / 2, titleArea / 2 + 6);
-
-  // 列边界
-  const x = [30, 120, 220, 280, 340, 400, 460, 590];
-  let y = titleArea;
-
-  // 表头背景
-  ctx.fillStyle = '#fafafa';
-  ctx.fillRect(x[0], y, x[7] - x[0], headerRow1 + headerRow2);
-
-  // 网格线函数
-  function strokeRect(x1, y1, x2, y2) {
-    ctx.strokeStyle = '#d9d9d9';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
-  }
-
-  // 表头单元格
-  strokeRect(x[0], y, x[1], y + headerRow1 + headerRow2); // 款号
-  strokeRect(x[1], y, x[2], y + headerRow1 + headerRow2); // 图片
-  strokeRect(x[2], y, x[6], y + headerRow1);             // 尺码与数量
-  strokeRect(x[6], y, x[7], y + headerRow1 + headerRow2); // 超时未改
-
-  for (let i = 0; i < 4; i++) {
-    strokeRect(x[2 + i], y + headerRow1, x[3 + i], y + headerRow1 + headerRow2);
-  }
-
-  // 表头文字
-  ctx.fillStyle = '#333';
-  ctx.font = 'bold 15px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  const headMidY = y + (headerRow1 + headerRow2) / 2;
-  ctx.fillText('款号', (x[0] + x[1]) / 2, headMidY);
-  ctx.fillText('图片', (x[1] + x[2]) / 2, headMidY);
-  ctx.fillText('尺码与数量', (x[2] + x[6]) / 2, y + headerRow1 / 2);
-  ctx.fillText('超过几天未修改', (x[6] + x[7]) / 2, headMidY);
-
-  ctx.font = 'bold 14px sans-serif';
-  SIZES.forEach((size, i) => {
-    ctx.fillText(size, (x[2 + i] + x[3 + i]) / 2, y + headerRow1 + headerRow2 / 2);
-  });
-
-  y += headerRow1 + headerRow2;
-
-  // 数据行
-  items.forEach((item, index) => {
-    const rowTop = y + index * rowHeight;
-
-    // 单元格边框
-    for (let i = 0; i < 7; i++) {
-      strokeRect(x[i], rowTop, x[i + 1], rowTop + rowHeight);
-    }
-
-    const midY = rowTop + rowHeight / 2;
-
-    // 款号
-    ctx.fillStyle = '#222';
-    ctx.font = 'bold 16px sans-serif';
-    ctx.fillText(item.style || '-', (x[0] + x[1]) / 2, midY);
-
-    // 图片
-    const img = loadedImgs[index];
-    if (img) {
-      const maxDraw = 52;
-      let w = img.width;
-      let h = img.height;
-      const ratio = Math.min(maxDraw / w, maxDraw / h);
-      w = w * ratio;
-      h = h * ratio;
-      const ix = (x[1] + x[2]) / 2 - w / 2;
-      const iy = midY - h / 2;
-      ctx.drawImage(img, ix, iy, w, h);
-    } else {
-      ctx.strokeStyle = '#e5e7eb';
-      ctx.strokeRect((x[1] + x[2]) / 2 - 24, midY - 24, 48, 48);
-      ctx.fillStyle = '#bbb';
-      ctx.font = '12px sans-serif';
-      ctx.fillText('无图', (x[1] + x[2]) / 2, midY);
-    }
-
-    // 数量
-    ctx.fillStyle = '#222';
-    ctx.font = '16px sans-serif';
-    SIZES.forEach((size, i) => {
-      const val = Number(item.qty[size]) || 0;
-      ctx.fillText(String(val), (x[2 + i] + x[3 + i]) / 2, midY);
-    });
-
-    // 天数
-    const days = calcDays(item.lastModified);
-    ctx.fillStyle = days >= WARN_DAYS ? '#cf1322' : '#222';
-    ctx.font = 'bold 16px sans-serif';
-    ctx.fillText(`${days} 天`, (x[6] + x[7]) / 2, midY);
-  });
-
-  // 底部时间
-  const now = new Date();
-  const pad = n => String(n).padStart(2, '0');
-  const timeStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  ctx.fillStyle = '#999';
-  ctx.font = '12px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(`生成时间：${timeStr}`, width / 2, height - 18);
-
-  // 输出图片
-  const dataUrl = canvas.toDataURL('image/png');
-  const preview = document.getElementById('exportPreview');
-  const downloadLink = document.getElementById('downloadLink');
-  preview.src = dataUrl;
-  downloadLink.href = dataUrl;
-  downloadLink.download = `款号尺码表_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.png`;
-  document.getElementById('imgModal').classList.remove('hidden');
 }
 
 function loadImage(src) {
@@ -667,14 +1117,276 @@ function loadImage(src) {
   });
 }
 
-function closeModal() {
-  document.getElementById('imgModal').classList.add('hidden');
+async function generateTableImage() {
+  if (items.length === 0) { alert('还没有数据'); return; }
+  const loadedImgs = await Promise.all(items.map(item => loadImage(item.img)));
+  const scale = 2;
+  const width = 640;
+  const titleArea = 56, headerRow1 = 46, headerRow2 = 42, rowHeight = 82, footerHeight = 38;
+  const height = titleArea + headerRow1 + headerRow2 + items.length * rowHeight + footerHeight + 28;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height);
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 21px sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('电商款号尺码数量表', width / 2, titleArea / 2 + 6);
+
+  const x = [28, 118, 218, 280, 342, 404, 466, 612];
+  let y = titleArea;
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(x[0], y, x[7] - x[0], headerRow1 + headerRow2);
+
+  function strokeRect(x1, y1, x2, y2) {
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+  }
+
+  strokeRect(x[0], y, x[1], y + headerRow1 + headerRow2);
+  strokeRect(x[1], y, x[2], y + headerRow1 + headerRow2);
+  strokeRect(x[2], y, x[6], y + headerRow1);
+  strokeRect(x[6], y, x[7], y + headerRow1 + headerRow2);
+  for (let i = 0; i < 4; i++) strokeRect(x[2 + i], y + headerRow1, x[3 + i], y + headerRow1 + headerRow2);
+
+  ctx.fillStyle = '#475569';
+  ctx.font = 'bold 15px sans-serif';
+  const headMidY = y + (headerRow1 + headerRow2) / 2;
+  ctx.fillText('款号', (x[0] + x[1]) / 2, headMidY);
+  ctx.fillText('图片', (x[1] + x[2]) / 2, headMidY);
+  ctx.fillText('尺码与数量', (x[2] + x[6]) / 2, y + headerRow1 / 2);
+  ctx.fillText('未修改天数', (x[6] + x[7]) / 2, headMidY);
+
+  ctx.font = 'bold 14px sans-serif';
+  SIZES.forEach((size, i) => {
+    ctx.fillText(size, (x[2 + i] + x[3 + i]) / 2, y + headerRow1 + headerRow2 / 2);
+  });
+
+  y += headerRow1 + headerRow2;
+
+  items.forEach((item, index) => {
+    const rowTop = y + index * rowHeight;
+    for (let i = 0; i < 7; i++) strokeRect(x[i], rowTop, x[i + 1], rowTop + rowHeight);
+    const midY = rowTop + rowHeight / 2;
+
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(item.style || '-', (x[0] + x[1]) / 2, midY);
+
+    const img = loadedImgs[index];
+    if (img) {
+      const maxDraw = 54;
+      let w = img.width, h = img.height;
+      const ratio = Math.min(maxDraw / w, maxDraw / h);
+      w *= ratio; h *= ratio;
+      ctx.drawImage(img, (x[1] + x[2]) / 2 - w / 2, midY - h / 2, w, h);
+    } else {
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.strokeRect((x[1] + x[2]) / 2 - 25, midY - 25, 50, 50);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('无图', (x[1] + x[2]) / 2, midY);
+    }
+
+    SIZES.forEach((size, i) => {
+      const val = Number(item.qty[size]) || 0;
+      ctx.fillStyle = val === 0 ? '#dc2626' : (val >= HIGH_QTY ? '#16a34a' : '#1e293b');
+      ctx.font = 'bold 16px sans-serif';
+      let text = String(val);
+      if (val === 0) text = '×';
+      else if (val >= HIGH_QTY) text = '✔' + val;
+      ctx.fillText(text, (x[2 + i] + x[3 + i]) / 2, midY);
+    });
+
+    const days = calcDays(item.lastModified);
+    ctx.fillStyle = days >= WARN_DAYS ? '#dc2626' : '#1e293b';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(`${days} 天`, (x[6] + x[7]) / 2, midY);
+  });
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const timeStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '12px sans-serif';
+  ctx.fillText(`生成时间：${timeStr}`, width / 2, height - 20);
+
+  const dataUrl = canvas.toDataURL('image/png');
+  document.getElementById('exportPreview').src = dataUrl;
+  const link = document.getElementById('downloadLink');
+  link.href = dataUrl;
+  link.download = `款号尺码表_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.png`;
+  document.getElementById('imgModal').classList.remove('hidden');
 }
 
-/* ---------- 备份 / 恢复 / 清空 ---------- */
+/* ---------- 扫描纸单 ---------- */
+function openScanModal(target) {
+  scanTarget = target;
+  scanPhotoData = '';
+  scanRowsData = [];
+  document.getElementById('scanPhotoPreview').innerHTML = '点击选择照片或拍照';
+  document.getElementById('scanFile').value = '';
+  renderScanRows();
+  document.getElementById('scanModal').classList.remove('hidden');
+}
+
+function handleScanPhoto(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    scanPhotoData = e.target.result;
+    document.getElementById('scanPhotoPreview').innerHTML = `<img src="${scanPhotoData}" alt="纸单照片">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function addScanRow(init = {}) {
+  scanRowsData.push({
+    style: init.style || '',
+    M: init.M || 0, L: init.L || 0, XL: init.XL || 0, XXL: init.XXL || 0
+  });
+  renderScanRows();
+}
+
+function renderScanRows() {
+  const box = document.getElementById('scanRows');
+  if (!scanRowsData.length) {
+    box.innerHTML = `<div style="color:#94a3b8;font-size:13px;text-align:center;margin:10px 0;">暂无行，可点“尝试识别”或“手动加一行”</div>`;
+    return;
+  }
+  box.innerHTML = scanRowsData.map((r, idx) => `
+    <div class="scan-row">
+      <div class="scan-row-grid">
+        <input type="text" placeholder="款号" value="${escapeAttr(r.style)}" oninput="scanRowsData[${idx}].style = this.value">
+        ${SIZES.map(s => `
+          <input type="text" inputmode="numeric" placeholder="${s}" value="${escapeAttr(r[s])}" oninput="scanRowsData[${idx}]['${s}'] = this.value">
+        `).join('')}
+      </div>
+      <div style="text-align:right;margin-top:6px;">
+        <button class="sm danger" onclick="removeScanRow(${idx})">删除行</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function removeScanRow(idx) {
+  scanRowsData.splice(idx, 1);
+  renderScanRows();
+}
+
+function runOcrOnScanPhoto() {
+  if (!scanPhotoData) { alert('请先选择或拍照'); return; }
+  if (window.Tesseract) { doOcr(); return; }
+  const script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  script.onload = () => doOcr();
+  script.onerror = () => {
+    alert('识别组件加载失败，请手动加行。');
+    if (!scanRowsData.length) addScanRow();
+  };
+  document.head.appendChild(script);
+}
+
+async function doOcr() {
+  try {
+    const result = await window.Tesseract.recognize(scanPhotoData, 'eng+chi_sim');
+    const text = (result.data && result.data.text) || '';
+    parseOcrTextToRows(text);
+  } catch (e) {
+    alert('识别失败，请手动填写。');
+    if (!scanRowsData.length) addScanRow();
+  }
+}
+
+function parseOcrTextToRows(text) {
+  const lines = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const rows = [];
+  lines.forEach(line => {
+    const nums = (line.match(/\d+/g) || []);
+    if (nums.length >= 2) {
+      rows.push({
+        style: nums[0],
+        M: nums[1] || '0',
+        L: nums[2] || '0',
+        XL: nums[3] || '0',
+        XXL: nums[4] || '0'
+      });
+    }
+  });
+  if (rows.length) {
+    scanRowsData = rows;
+    renderScanRows();
+    alert(`识别到 ${rows.length} 行，请核对修改后再导入。`);
+  } else {
+    addScanRow();
+    alert('未识别出清晰数字，请对照照片手动填写。');
+  }
+}
+
+function commitScanRows() {
+  const valid = scanRowsData.filter(r => (r.style || '').trim() !== '');
+  if (!valid.length) { alert('请至少填写一个款号'); return; }
+  if (!confirm(`确定把 ${valid.length} 行导入到「${scanTarget === 'inventory' ? '库存看板' : '来货登记（选中日期）'}」吗？`)) return;
+
+  if (scanTarget === 'inventory') {
+    valid.forEach(r => {
+      const style = r.style.trim();
+      const qM = parseQtyExpr(r.M), qL = parseQtyExpr(r.L), qXL = parseQtyExpr(r.XL), qXXL = parseQtyExpr(r.XXL);
+      let inv = items.find(x => (x.style || '').trim() === style);
+      if (inv) {
+        inv.qty.M += qM; inv.qty.L += qL; inv.qty.XL += qXL; inv.qty.XXL += qXXL;
+        inv.lastModified = Date.now();
+      } else {
+        items.push({
+          id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          style, img: '',
+          qty: { M: qM, L: qL, XL: qXL, XXL: qXXL },
+          lastModified: Date.now()
+        });
+      }
+    });
+    saveInventory();
+    renderInventory();
+  } else {
+    const d = selectedDate || todayStr();
+    valid.forEach(r => {
+      arrivals.push(normalizeArrival({
+        id: 'arr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        date: d,
+        style: r.style.trim(),
+        qtyRaw: { M: String(r.M || ''), L: String(r.L || ''), XL: String(r.XL || ''), XXL: String(r.XXL || '') },
+        qty: {
+          M: parseQtyExpr(r.M), L: parseQtyExpr(r.L),
+          XL: parseQtyExpr(r.XL), XXL: parseQtyExpr(r.XXL)
+        },
+        note: '扫描导入',
+        status: 'pending',
+        createdAt: Date.now()
+      }));
+    });
+    saveArrivals();
+    renderArrivalPage();
+  }
+
+  closeModal('scanModal');
+  alert('导入成功');
+}
+
+/* ---------- 备份与导入 ---------- */
 function exportBackup() {
-  const dataStr = JSON.stringify(items, null, 2);
-  const blob = new Blob([dataStr], { type: 'application/json' });
+  const data = {
+    version: 3,
+    exportedAt: Date.now(),
+    inventory: items,
+    arrivals: arrivals
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -683,46 +1395,122 @@ function exportBackup() {
   URL.revokeObjectURL(url);
 }
 
-function importBackup(event) {
+function openBackupModal() {
+  document.getElementById('backupFileInput').value = '';
+  document.getElementById('backupTextarea').value = '';
+  document.querySelector('input[name="importMode"][value="overwrite"]').checked = true;
+  document.getElementById('backupModal').classList.remove('hidden');
+}
+
+function handleBackupFile(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = e => {
-    try {
-      const data = JSON.parse(e.target.result);
-      if (!Array.isArray(data)) throw new Error('格式不对');
-      items = data.map(item => ({
-        id: item.id || 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        style: item.style || '',
-        img: item.img || '',
-        qty: {
-          M: Number(item.qty && item.qty.M) || 0,
-          L: Number(item.qty && item.qty.L) || 0,
-          XL: Number(item.qty && item.qty.XL) || 0,
-          XXL: Number(item.qty && item.qty.XXL) || 0
-        },
-        lastModified: item.lastModified || Date.now()
-      }));
-      saveData();
-      renderTable();
-      alert('导入成功');
-    } catch (err) {
-      alert('导入失败：不是有效的备份文件');
-    }
+    document.getElementById('backupTextarea').value = e.target.result || '';
+    alert('文件内容已读取到文本框，请点“确认导入”。');
   };
+  reader.onerror = () => alert('读取文件失败');
   reader.readAsText(file);
-  event.target.value = '';
+}
+
+function fillYesterdayBackup() {
+  document.getElementById('backupTextarea').value = JSON.stringify(YESTERDAY_BACKUP, null, 2);
+  document.querySelector('input[name="importMode"][value="overwrite"]').checked = true;
+  alert('已填入昨天16款备份内容，点“确认导入”恢复。');
+}
+
+function confirmImportBackup() {
+  const text = (document.getElementById('backupTextarea').value || '').trim();
+  if (!text) { alert('请先选择备份文件，或粘贴备份内容'); return; }
+
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (e) {
+    alert('解析失败：不是有效的 JSON 备份内容');
+    return;
+  }
+
+  const modeEl = document.querySelector('input[name="importMode"]:checked');
+  const mode = modeEl ? modeEl.value : 'overwrite';
+
+  let invList = [];
+  let arrList = null;
+
+  if (Array.isArray(data)) {
+    invList = data.map(normalizeInventoryItem);
+  } else if (data && Array.isArray(data.inventory)) {
+    invList = data.inventory.map(normalizeInventoryItem);
+    if (Array.isArray(data.arrivals)) {
+      arrList = data.arrivals.map(normalizeArrival);
+    }
+  } else {
+    alert('格式不对：既不是旧版数组，也不是新版备份对象');
+    return;
+  }
+
+  if (mode === 'overwrite') {
+    if (!confirm(`覆盖导入会替换当前库存（当前 ${items.length} 条 → 备份 ${invList.length} 条），确定吗？`)) return;
+    items = invList;
+    if (arrList) arrivals = arrList;
+  } else {
+    // 合并：按款号去重，备份里较新的覆盖旧记录，缺的补入
+    invList.forEach(newItem => {
+      const style = (newItem.style || '').trim();
+      if (!style) {
+        items.push(newItem);
+        return;
+      }
+      const idx = items.findIndex(x => (x.style || '').trim() === style);
+      if (idx === -1) {
+        items.push(newItem);
+      } else if ((newItem.lastModified || 0) > (items[idx].lastModified || 0)) {
+        items[idx] = { ...newItem, img: items[idx].img || newItem.img };
+      }
+    });
+
+    if (arrList) {
+      const existIds = new Set(arrivals.map(x => x.id));
+      arrList.forEach(a => {
+        if (!existIds.has(a.id)) arrivals.push(a);
+      });
+    }
+  }
+
+  saveInventory();
+  saveArrivals();
+  renderInventory();
+  renderArrivalPage();
+  closeModal('backupModal');
+  alert(`导入成功：当前库存 ${items.length} 条，来货记录 ${arrivals.length} 条`);
+}
+
+function normalizeInventoryItem(item) {
+  return {
+    id: item.id || 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    style: item.style || '',
+    img: item.img || '',
+    qty: {
+      M: Number(item.qty && item.qty.M) || 0,
+      L: Number(item.qty && item.qty.L) || 0,
+      XL: Number(item.qty && item.qty.XL) || 0,
+      XXL: Number(item.qty && item.qty.XXL) || 0
+    },
+    lastModified: item.lastModified || Date.now()
+  };
 }
 
 function clearAll() {
-  if (!confirm('确定清空全部记录吗？此操作不可恢复，建议先导出备份。')) return;
-  if (!confirm('再次确认：真的要清空吗？')) return;
+  if (!confirm('确定清空全部库存记录吗？建议先导出备份。')) return;
+  if (!confirm('再次确认清空库存？')) return;
   items = [];
-  saveData();
-  renderTable();
+  saveInventory();
+  renderInventory();
 }
 
-/* ---------- 启动 ---------- */
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
 init();
 </script>
 </body>
