@@ -6,6 +6,7 @@
 <title>电商款号尺码记录</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  input, select, textarea { min-width: 0; }
   body {
     margin: 0;
     padding: 12px 12px 80px;
@@ -48,11 +49,14 @@
   .col-size { width: 60px; }
   .col-days { width: 108px; }
   .col-op { width: 48px; }
+  th[colspan="4"] { width: 260px; }
 
   input.style-input {
     width: 100%; border: none; background: transparent; text-align: center;
     font-size: 16px; font-weight: 600; outline: none; padding: 6px 2px; color: #0f172a;
   }
+  input.style-input::placeholder { color: #cbd5e1; font-weight: 400; }
+
   .qty-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   input.qty-input {
     width: 100%; max-width: 48px; border: 1px solid transparent; background: #f1f5f9;
@@ -62,13 +66,17 @@
   input.qty-input:focus { border-color: #2563eb; background: #fff; }
   input[type=number]::-webkit-inner-spin-button,
   input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
 
   .qty-flag {
-    font-size: 11px; font-weight: 700; line-height: 1; min-height: 12px;
-    display: inline-block; padding: 1px 5px; border-radius: 4px;
+    font-size: 10px; font-weight: 700; line-height: 1.15; min-height: 14px;
+    display: inline-block; padding: 1px 4px; border-radius: 4px;
+    white-space: nowrap; cursor: pointer; user-select: none;
   }
   .qty-flag.out { color: #dc2626; background: #fef2f2; }
   .qty-flag.high { color: #16a34a; background: #f0fdf4; }
+  .qty-flag.arrow { color: #d97706; background: #fffbeb; border: 1px dashed #f59e0b; }
+  .qty-flag.off { color: #6b7280; background: #f3f4f6; }
 
   .img-box {
     width: 52px; height: 52px; margin: 0 auto; border: 1.5px dashed #cbd5e1;
@@ -78,18 +86,17 @@
   .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .days-badge {
-    display: inline-block; padding: 4px 9px; border-radius: 999px;
-    font-size: 13px; font-weight: 600; background: #eff6ff; color: #2563eb; white-space: nowrap;
+    display: inline-block; padding: 4px 8px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; background: #eff6ff; color: #2563eb; white-space: nowrap;
   }
   .days-badge.warn { background: #fef2f2; color: #dc2626; }
 
   .del-btn {
     background: transparent; color: #cbd5e1; font-size: 22px;
-    padding: 4px 8px; line-height: 1; border: none; cursor: pointer;
+    padding: 4px 6px; line-height: 1; border: none; cursor: pointer;
   }
-  .del-btn:hover { color: #dc2626; }
 
-  .tips { margin-top: 12px; font-size: 12px; color: #94a3b8; line-height: 1.7; padding: 0 4px; }
+  .tips { margin-top: 10px; font-size: 12px; color: #94a3b8; line-height: 1.7; padding: 0 4px; }
   .tips strong { color: #64748b; }
 
   .sub-tabs {
@@ -98,7 +105,7 @@
   }
   .sub-tab {
     flex: 1; text-align: center; padding: 9px 6px; border-radius: 9px;
-    font-size: 14px; font-weight: 600; color: #64748b; cursor: pointer;
+    font-size: 13px; font-weight: 600; color: #64748b; cursor: pointer;
   }
   .sub-tab.active { background: #fff; color: #2563eb; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 
@@ -172,16 +179,16 @@
     border-top: 1px solid #e2e8f0; display: flex; max-width: 1040px; margin: 0 auto;
   }
   .nav-item {
-    flex: 1; text-align: center; padding: 10px 4px 9px;
+    flex: 1; text-align: center; padding: 9px 4px 8px;
     font-size: 12px; color: #64748b; cursor: pointer; font-weight: 600;
   }
   .nav-item.active { color: #2563eb; }
-  .nav-item .ico { display: block; font-size: 19px; line-height: 1.2; }
+  .nav-item .ico { display: block; font-size: 18px; line-height: 1.2; }
 
   .modal {
     position: fixed; inset: 0; background: rgba(15,23,42,.55);
     display: flex; align-items: center; justify-content: center;
-    padding: 14px; z-index: 99; backdrop-filter: blur(2px);
+    padding: 12px; z-index: 99; backdrop-filter: blur(2px);
   }
   .modal.hidden { display: none; }
   .modal-content {
@@ -211,7 +218,6 @@
     padding: 6px 3px; text-align: center; font-size: 14px; outline: none;
   }
 
-  /* 备份弹窗 */
   .backup-box {
     background: #f8fafc; border-radius: 10px; padding: 10px;
     border: 1px dashed #cbd5e1; margin-bottom: 10px;
@@ -226,8 +232,70 @@
   }
   .radio-row {
     display: flex; gap: 14px; margin: 8px 0 12px; font-size: 13px; color: #334155;
+    flex-wrap: wrap;
   }
   .radio-row label { display: flex; align-items: center; gap: 4px; }
+
+  /* 手机版尺寸优化 */
+  @media (max-width: 640px) {
+    body { padding: 6px 6px 76px; }
+    h1 { font-size: 16px; margin: 2px 0 8px; }
+    .toolbar { gap: 6px; margin-bottom: 8px; }
+    button, .file-btn { padding: 8px 10px; font-size: 13px; border-radius: 8px; }
+    button.sm { padding: 6px 8px; font-size: 12px; }
+
+    .table-wrap { border-radius: 10px; overflow-x: auto; }
+    table { min-width: 0; width: 100%; table-layout: fixed; }
+    th, td { padding: 4px 1px; }
+    th { font-size: 11px; padding: 6px 1px; }
+    .th-sub { font-size: 9px; }
+    td { height: 62px; }
+
+    .col-style { width: 14%; }
+    .col-img { width: 11%; }
+    th[colspan="4"] { width: 50%; }
+    .col-size { width: 12.5%; }
+    .col-days { width: 17%; }
+    .col-op { width: 8%; }
+
+    input.style-input { font-size: 14px; padding: 4px 0; }
+    .qty-cell { gap: 1px; }
+    input.qty-input {
+      max-width: 38px; font-size: 14px; padding: 5px 0; border-radius: 6px;
+    }
+    .qty-flag {
+      font-size: 9px; padding: 1px 2px; border-radius: 3px; line-height: 1.1;
+      max-width: 100%;
+    }
+    .img-box { width: 34px; height: 34px; border-radius: 7px; font-size: 9px; }
+    .days-badge { font-size: 10px; padding: 2px 4px; }
+    .del-btn { font-size: 18px; padding: 2px 2px; }
+
+    .tips { font-size: 11px; line-height: 1.5; }
+    .sub-tab { font-size: 12px; padding: 8px 4px; }
+    .panel { padding: 10px; border-radius: 12px; }
+    .panel-title { font-size: 14px; }
+    .summary-line { font-size: 12px; padding: 7px 8px; }
+    .sizes-4 { gap: 4px; }
+    input.mini { padding: 6px 3px; font-size: 13px; }
+    .stat-grid { gap: 6px; }
+    .stat-box { padding: 8px; }
+    .stat-box .v { font-size: 14px; }
+    .style-history-table { font-size: 12px; }
+    .style-history-table th, .style-history-table td { padding: 5px 2px; }
+    .nav-item { font-size: 11px; padding: 8px 2px 7px; }
+    .nav-item .ico { font-size: 17px; }
+  }
+
+  @media (max-width: 360px) {
+    .col-style { width: 13%; }
+    .col-img { width: 10%; }
+    th[colspan="4"] { width: 52%; }
+    .col-days { width: 17%; }
+    .col-op { width: 8%; }
+    input.qty-input { max-width: 34px; font-size: 13px; }
+    .qty-flag { font-size: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -266,9 +334,11 @@
     </div>
 
     <div class="tips">
-      <strong>符号：</strong>数量为 0 显示 <span style="color:#dc2626">× 无货</span>；
-      数量 ≥ 50 显示 <span style="color:#16a34a">✔ 50+</span>。
-      修改内容后“未改天数”自动归 0，超 7 天标红。
+      <strong>符号说明：</strong>数量为 0 显示红色 <span style="color:#dc2626">×</span>；
+      <strong>点一下 × 可标记“不做了”</strong>，标记后会显示
+      <span style="color:#d97706">×→数量</span>（参考下码）或
+      <span style="color:#d97706">×←数量</span>（参考上码），再点一次取消；
+      数量 ≥ 50 显示 <span style="color:#16a34a">✔50+</span>。
     </div>
   </div>
 
@@ -280,11 +350,10 @@
       <button class="secondary" onclick="openBackupModal()">📥 导入备份</button>
     </div>
     <div class="sub-tabs">
-      <div class="sub-tab active" id="subtab-bydate" onclick="switchArrivalTab('bydate')">📅 按日期记（当天来几款）</div>
-      <div class="sub-tab" id="subtab-bystyle" onclick="switchArrivalTab('bystyle')">🔍 按款号查（几号来过货）</div>
+      <div class="sub-tab active" id="subtab-bydate" onclick="switchArrivalTab('bydate')">📅 按日期记</div>
+      <div class="sub-tab" id="subtab-bystyle" onclick="switchArrivalTab('bystyle')">🔍 按款号查</div>
     </div>
 
-    <!-- 按日期 -->
     <div id="arrival-bydate">
       <div class="panel">
         <div class="date-bar">
@@ -306,7 +375,6 @@
       </div>
     </div>
 
-    <!-- 按款号 -->
     <div id="arrival-bystyle" style="display:none;">
       <div class="panel">
         <div class="style-select-row">
@@ -324,14 +392,11 @@
           <table class="style-history-table" id="styleHistoryTable">
             <thead>
               <tr>
-                <th style="width:96px;">日期</th>
-                <th>M</th>
-                <th>L</th>
-                <th>XL</th>
-                <th>XXL</th>
+                <th style="width:90px;">日期</th>
+                <th>M</th><th>L</th><th>XL</th><th>XXL</th>
                 <th>合计</th>
-                <th style="width:78px;">状态</th>
-                <th style="width:48px;">删</th>
+                <th style="width:70px;">状态</th>
+                <th style="width:40px;">删</th>
               </tr>
             </thead>
             <tbody id="styleHistoryBody"></tbody>
@@ -342,7 +407,6 @@
   </div>
 </div>
 
-<!-- 底部导航 -->
 <div class="bottom-nav">
   <div class="nav-item active" id="nav-inventory" onclick="switchPage('inventory')">
     <span class="ico">📦</span>库存看板
@@ -398,17 +462,17 @@
     </div>
 
     <div class="backup-box">
-      <label>方式2：粘贴备份内容（选文件后也会自动填到这里）</label>
+      <label>方式2：粘贴备份内容</label>
       <textarea id="backupTextarea" class="backup-textarea" placeholder="把 .json 文件里的内容粘贴到这里..."></textarea>
     </div>
 
     <div class="radio-row">
-      <label><input type="radio" name="importMode" value="overwrite" checked> 覆盖导入（清空后恢复）</label>
-      <label><input type="radio" name="importMode" value="merge"> 合并导入（同款去重补充）</label>
+      <label><input type="radio" name="importMode" value="overwrite" checked> 覆盖导入</label>
+      <label><input type="radio" name="importMode" value="merge"> 合并导入</label>
     </div>
 
     <div class="toolbar" style="margin-bottom:10px;">
-      <button class="secondary" onclick="fillYesterdayBackup()">载入昨天16款备份内容</button>
+      <button class="secondary" onclick="fillYesterdayBackup()">载入昨天16款备份</button>
       <button class="success" onclick="confirmImportBackup()">确认导入</button>
     </div>
 
@@ -436,7 +500,6 @@ let scanTarget = 'inventory';
 let scanPhotoData = '';
 let scanRowsData = [];
 
-/* 你昨天那份16个款号的备份数据 */
 const YESTERDAY_BACKUP = [
   {"id":"id_1797408731263_1u4g","style":"608","img":"","qty":{"M":1,"L":41,"XL":83,"XXL":75},"lastModified":1797430410861},
   {"id":"id_1797408731869_pmh6","style":"623","img":"","qty":{"M":5,"L":5,"XL":5,"XXL":1},"lastModified":1797430464465},
@@ -456,20 +519,17 @@ const YESTERDAY_BACKUP = [
   {"id":"id_1797431130946_xi8u","style":"706","img":"","qty":{"M":0,"L":2,"XL":50,"XXL":70},"lastModified":1797431164942}
 ];
 
-/* ---------- 工具 ---------- */
 function todayStr() {
   const d = new Date();
   const pad = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
-
 function formatDateCN(dateStr) {
   if (!dateStr) return '';
   const parts = dateStr.split('-');
   if (parts.length !== 3) return dateStr;
   return `${parseInt(parts[1], 10)}月${parseInt(parts[2], 10)}日`;
 }
-
 function parseQtyExpr(val) {
   if (typeof val === 'number') return Math.max(0, Math.floor(val) || 0);
   if (val == null) return 0;
@@ -485,7 +545,6 @@ function parseQtyExpr(val) {
   }
   return 0;
 }
-
 function escapeHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -493,18 +552,41 @@ function escapeHtml(s) {
 }
 function escapeAttr(s) { return escapeHtml(s); }
 
-/* ---------- 初始化 ---------- */
+function normalizeInventoryItem(item) {
+  return {
+    id: item.id || 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    style: item.style || '',
+    img: item.img || '',
+    qty: {
+      M: Number(item.qty && item.qty.M) || 0,
+      L: Number(item.qty && item.qty.L) || 0,
+      XL: Number(item.qty && item.qty.XL) || 0,
+      XXL: Number(item.qty && item.qty.XXL) || 0
+    },
+    stopped: {
+      M: !!(item.stopped && item.stopped.M),
+      L: !!(item.stopped && item.stopped.L),
+      XL: !!(item.stopped && item.stopped.XL),
+      XXL: !!(item.stopped && item.stopped.XXL)
+    },
+    lastModified: item.lastModified || Date.now()
+  };
+}
+
 function init() {
   let raw = localStorage.getItem(STORAGE_INV);
   if (!raw) raw = localStorage.getItem(LEGACY_INV);
   if (raw) {
-    try { items = JSON.parse(raw); } catch (e) { items = []; }
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) items = parsed.map(normalizeInventoryItem);
+    } catch (e) { items = []; }
   }
   if (!Array.isArray(items) || items.length === 0) {
     const now = Date.now();
     items = [
-      { id: 'sample_701', style: '701', img: '', qty: { M: 6, L: 1, XL: 3, XXL: 2 }, lastModified: now },
-      { id: 'sample_301', style: '301', img: '', qty: { M: 0, L: 0, XL: 1, XXL: 0 }, lastModified: now - 7 * 86400000 }
+      normalizeInventoryItem({ id: 'sample_701', style: '701', img: '', qty: { M: 6, L: 1, XL: 3, XXL: 2 }, lastModified: now }),
+      normalizeInventoryItem({ id: 'sample_301', style: '301', img: '', qty: { M: 0, L: 0, XL: 1, XXL: 0 }, lastModified: now - 7 * 86400000 })
     ];
     saveInventory();
   }
@@ -573,7 +655,6 @@ function saveArrivals() {
   catch (e) { alert('来货记录保存失败，请先导出备份。'); }
 }
 
-/* ---------- 页面切换 ---------- */
 function switchPage(page) {
   currentPage = page;
   document.getElementById('page-inventory').style.display = page === 'inventory' ? 'block' : 'none';
@@ -590,21 +671,20 @@ function switchArrivalTab(tab) {
   document.getElementById('arrival-bystyle').style.display = tab === 'bystyle' ? 'block' : 'none';
   renderArrivalPage();
 }
-
 function renderArrivalPage() {
   if (arrivalTab === 'bydate') renderByDate();
   else renderByStyle();
 }
 
-/* ---------- 库存页逻辑 ---------- */
 function calcDays(ts) {
   return Math.max(0, Math.floor((Date.now() - ts) / 86400000));
 }
 function daysBadgeHtml(ts) {
   const d = calcDays(ts);
-  return `<span class="days-badge ${d >= WARN_DAYS ? 'warn' : ''}">${d} 天</span>`;
+  return `<span class="days-badge ${d >= WARN_DAYS ? 'warn' : ''}">${d}天</span>`;
 }
 
+/* ---------- 库存渲染 ---------- */
 function renderInventory() {
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = '';
@@ -666,18 +746,23 @@ function renderInventory() {
       input.oninput = e => {
         const val = Math.max(0, parseInt(e.target.value || '0', 10) || 0);
         item.qty[size] = val;
+        if (val > 0) {
+          if (!item.stopped) item.stopped = { M: false, L: false, XL: false, XXL: false };
+          item.stopped[size] = false;
+        }
         touchInventory(item);
-        updateQtyFlag(td, size, item);
+        updateRowQtyFlags(item);
       };
       input.onblur = e => { e.target.value = item.qty[size]; };
 
       const flag = document.createElement('span');
       flag.className = 'qty-flag';
+      flag.dataset.size = size;
+      flag.onclick = () => toggleStopped(item.id, size);
       cell.appendChild(input);
       cell.appendChild(flag);
       td.appendChild(cell);
       tr.appendChild(td);
-      updateQtyFlag(td, size, item);
     });
 
     const tdDays = document.createElement('td');
@@ -700,22 +785,78 @@ function renderInventory() {
     tr.appendChild(tdOp);
 
     tbody.appendChild(tr);
+    updateRowQtyFlags(item);
   });
 }
 
-function updateQtyFlag(td, size, item) {
-  const flag = td.querySelector('.qty-flag');
+/* 点击徽章切换“不做了” */
+function toggleStopped(id, size) {
+  const item = items.find(x => x.id === id);
+  if (!item) return;
   const qty = Number(item.qty[size]) || 0;
-  if (qty === 0) {
-    flag.className = 'qty-flag out';
-    flag.textContent = '× 无货';
-  } else if (qty >= HIGH_QTY) {
-    flag.className = 'qty-flag high';
-    flag.textContent = '✔ 50+';
-  } else {
-    flag.className = 'qty-flag';
-    flag.textContent = '';
+  if (qty > 0) {
+    alert('只有数量为 0 的尺码才能标记“不做了”');
+    return;
   }
+  if (!item.stopped) item.stopped = { M: false, L: false, XL: false, XXL: false };
+  item.stopped[size] = !item.stopped[size];
+  saveInventory();
+  updateRowQtyFlags(item);
+}
+
+/*
+  显示规则：
+  1. 数量 >= 50：✔50+
+  2. 数量 = 0 且 未标记“不做了”：红色 ×
+  3. 数量 = 0 且 已标记“不做了”：
+     - 下码有货：×→数量
+     - 下码无货、上码有货：×←数量
+     - 上下都无货：×停
+  4. 0 < 数量 < 50：不显示徽章
+*/
+function computeQtyFlag(item, idx) {
+  const size = SIZES[idx];
+  const qty = Number(item.qty[size]) || 0;
+
+  if (qty === 0) {
+    const isStopped = !!(item.stopped && item.stopped[size]);
+    if (isStopped) {
+      if (idx < SIZES.length - 1) {
+        const nextSize = SIZES[idx + 1];
+        const nextQty = Number(item.qty[nextSize]) || 0;
+        if (nextQty > 0) {
+          return { cls: 'arrow', text: `×→${nextQty}`, title: `${size}不做了，参考下码${nextSize}:${nextQty}` };
+        }
+      }
+      if (idx > 0) {
+        const prevSize = SIZES[idx - 1];
+        const prevQty = Number(item.qty[prevSize]) || 0;
+        if (prevQty > 0) {
+          return { cls: 'arrow', text: `×←${prevQty}`, title: `${size}不做了，参考上码${prevSize}:${prevQty}` };
+        }
+      }
+      return { cls: 'off', text: '×停', title: `${size}不做了` };
+    }
+    return { cls: 'out', text: '×', title: `${size}无货，点击标记“不做了”` };
+  }
+
+  if (qty >= HIGH_QTY) {
+    return { cls: 'high', text: '✔50+', title: `${size}50件以上` };
+  }
+  return { cls: '', text: '', title: '' };
+}
+
+function updateRowQtyFlags(item) {
+  const tr = document.querySelector(`tr[data-id="${item.id}"]`);
+  if (!tr) return;
+  SIZES.forEach((size, idx) => {
+    const flag = tr.querySelector(`.qty-flag[data-size="${size}"]`);
+    if (!flag) return;
+    const res = computeQtyFlag(item, idx);
+    flag.className = 'qty-flag ' + res.cls;
+    flag.textContent = res.text;
+    flag.title = res.title;
+  });
 }
 
 function touchInventory(item) {
@@ -732,11 +873,11 @@ function updateRowDays(id) {
 }
 
 function addRow() {
-  const item = {
+  const item = normalizeInventoryItem({
     id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
     style: '', img: '', qty: { M: 0, L: 0, XL: 0, XXL: 0 },
     lastModified: Date.now()
-  };
+  });
   items.push(item);
   saveInventory();
   renderInventory();
@@ -749,20 +890,14 @@ function getAllArrivalStyles() {
   items.forEach(i => { if (i.style) set.add(i.style); });
   return Array.from(set).sort((a, b) => String(a).localeCompare(String(b), 'zh-CN', { numeric: true }));
 }
-
 function findArrival(id) { return arrivals.find(x => x.id === id); }
 
-/* ---------- 来货：按日期 ---------- */
-function onDateChange(val) {
-  selectedDate = val || todayStr();
-  renderByDate();
-}
+function onDateChange(val) { selectedDate = val || todayStr(); renderByDate(); }
 function setDateToday() {
   selectedDate = todayStr();
   document.getElementById('selectedDate').value = selectedDate;
   renderByDate();
 }
-
 function addArrivalForSelectedDate() {
   arrivals.push(normalizeArrival({
     id: 'arr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
@@ -875,7 +1010,6 @@ function qtyCalcHint(arr, size) {
   if (raw && String(raw).includes('+')) return `= ${arr.qty[size]}`;
   return '';
 }
-
 function onArrivalStyleInput(id, val) {
   const arr = findArrival(id);
   if (!arr || arr.status === 'done') return;
@@ -913,14 +1047,15 @@ function applyArrivalToInventory(arr) {
   let inv = items.find(x => (x.style || '').trim() === style);
   if (inv) {
     SIZES.forEach(s => {
-      inv.qty[s] = (Number(inv.qty[s]) || 0) + (Number(arr.qty[s]) || 0);
+      const add = Number(arr.qty[s]) || 0;
+      inv.qty[s] = (Number(inv.qty[s]) || 0) + add;
+      if (add > 0 && inv.stopped) inv.stopped[s] = false;
     });
     inv.lastModified = Date.now();
   } else {
-    items.push({
+    items.push(normalizeInventoryItem({
       id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      style,
-      img: '',
+      style, img: '',
       qty: {
         M: Number(arr.qty.M) || 0,
         L: Number(arr.qty.L) || 0,
@@ -928,7 +1063,7 @@ function applyArrivalToInventory(arr) {
         XXL: Number(arr.qty.XXL) || 0
       },
       lastModified: Date.now()
-    });
+    }));
   }
   arr.status = 'done';
   arr.importedAt = Date.now();
@@ -964,12 +1099,7 @@ function importDateToInventory(date) {
   alert(`已入库 ${ok} 条${skip ? `，跳过 ${skip} 条（款号或数量为空）` : ''}`);
 }
 
-/* ---------- 来货：按款号 ---------- */
-function onStyleSelectChange(val) {
-  selectedStyle = val;
-  renderByStyle();
-}
-
+function onStyleSelectChange(val) { selectedStyle = val; renderByStyle(); }
 function addArrivalForSelectedStyle() {
   if (!selectedStyle) { alert('请先选择款号'); return; }
   arrivals.push(normalizeArrival({
@@ -1106,7 +1236,6 @@ function compressImage(file, maxSize = 160) {
     reader.readAsDataURL(file);
   });
 }
-
 function loadImage(src) {
   return new Promise(resolve => {
     if (!src) return resolve(null);
@@ -1122,7 +1251,7 @@ async function generateTableImage() {
   const loadedImgs = await Promise.all(items.map(item => loadImage(item.img)));
   const scale = 2;
   const width = 640;
-  const titleArea = 56, headerRow1 = 46, headerRow2 = 42, rowHeight = 82, footerHeight = 38;
+  const titleArea = 56, headerRow1 = 46, headerRow2 = 42, rowHeight = 86, footerHeight = 38;
   const height = titleArea + headerRow1 + headerRow2 + items.length * rowHeight + footerHeight + 28;
 
   const canvas = document.createElement('canvas');
@@ -1195,12 +1324,28 @@ async function generateTableImage() {
 
     SIZES.forEach((size, i) => {
       const val = Number(item.qty[size]) || 0;
-      ctx.fillStyle = val === 0 ? '#dc2626' : (val >= HIGH_QTY ? '#16a34a' : '#1e293b');
-      ctx.font = 'bold 16px sans-serif';
-      let text = String(val);
-      if (val === 0) text = '×';
-      else if (val >= HIGH_QTY) text = '✔' + val;
-      ctx.fillText(text, (x[2 + i] + x[3 + i]) / 2, midY);
+      const cx = (x[2 + i] + x[3 + i]) / 2;
+      const flag = computeQtyFlag(item, i);
+
+      if (val === 0) {
+        ctx.fillStyle = '#dc2626';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.fillText('×', cx, flag.cls === 'arrow' ? midY - 8 : midY);
+
+        if (flag.cls === 'arrow') {
+          ctx.fillStyle = '#d97706';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText(flag.text.replace('×', ''), cx, midY + 10);
+        }
+      } else if (val >= HIGH_QTY) {
+        ctx.fillStyle = '#16a34a';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.fillText('✔' + val, cx, midY);
+      } else {
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(String(val), cx, midY);
+      }
     });
 
     const days = calcDays(item.lastModified);
@@ -1224,7 +1369,7 @@ async function generateTableImage() {
   document.getElementById('imgModal').classList.remove('hidden');
 }
 
-/* ---------- 扫描纸单 ---------- */
+/* ---------- 扫描 ---------- */
 function openScanModal(target) {
   scanTarget = target;
   scanPhotoData = '';
@@ -1234,7 +1379,6 @@ function openScanModal(target) {
   renderScanRows();
   document.getElementById('scanModal').classList.remove('hidden');
 }
-
 function handleScanPhoto(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -1245,7 +1389,6 @@ function handleScanPhoto(event) {
   };
   reader.readAsDataURL(file);
 }
-
 function addScanRow(init = {}) {
   scanRowsData.push({
     style: init.style || '',
@@ -1253,7 +1396,6 @@ function addScanRow(init = {}) {
   });
   renderScanRows();
 }
-
 function renderScanRows() {
   const box = document.getElementById('scanRows');
   if (!scanRowsData.length) {
@@ -1274,12 +1416,7 @@ function renderScanRows() {
     </div>
   `).join('');
 }
-
-function removeScanRow(idx) {
-  scanRowsData.splice(idx, 1);
-  renderScanRows();
-}
-
+function removeScanRow(idx) { scanRowsData.splice(idx, 1); renderScanRows(); }
 function runOcrOnScanPhoto() {
   if (!scanPhotoData) { alert('请先选择或拍照'); return; }
   if (window.Tesseract) { doOcr(); return; }
@@ -1292,7 +1429,6 @@ function runOcrOnScanPhoto() {
   };
   document.head.appendChild(script);
 }
-
 async function doOcr() {
   try {
     const result = await window.Tesseract.recognize(scanPhotoData, 'eng+chi_sim');
@@ -1303,7 +1439,6 @@ async function doOcr() {
     if (!scanRowsData.length) addScanRow();
   }
 }
-
 function parseOcrTextToRows(text) {
   const lines = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
   const rows = [];
@@ -1328,11 +1463,10 @@ function parseOcrTextToRows(text) {
     alert('未识别出清晰数字，请对照照片手动填写。');
   }
 }
-
 function commitScanRows() {
   const valid = scanRowsData.filter(r => (r.style || '').trim() !== '');
   if (!valid.length) { alert('请至少填写一个款号'); return; }
-  if (!confirm(`确定把 ${valid.length} 行导入到「${scanTarget === 'inventory' ? '库存看板' : '来货登记（选中日期）'}」吗？`)) return;
+  if (!confirm(`确定把 ${valid.length} 行导入到「${scanTarget === 'inventory' ? '库存看板' : '来货登记'}」吗？`)) return;
 
   if (scanTarget === 'inventory') {
     valid.forEach(r => {
@@ -1341,14 +1475,18 @@ function commitScanRows() {
       let inv = items.find(x => (x.style || '').trim() === style);
       if (inv) {
         inv.qty.M += qM; inv.qty.L += qL; inv.qty.XL += qXL; inv.qty.XXL += qXXL;
+        if (qM > 0 && inv.stopped) inv.stopped.M = false;
+        if (qL > 0 && inv.stopped) inv.stopped.L = false;
+        if (qXL > 0 && inv.stopped) inv.stopped.XL = false;
+        if (qXXL > 0 && inv.stopped) inv.stopped.XXL = false;
         inv.lastModified = Date.now();
       } else {
-        items.push({
+        items.push(normalizeInventoryItem({
           id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           style, img: '',
           qty: { M: qM, L: qL, XL: qXL, XXL: qXXL },
           lastModified: Date.now()
-        });
+        }));
       }
     });
     saveInventory();
@@ -1373,15 +1511,14 @@ function commitScanRows() {
     saveArrivals();
     renderArrivalPage();
   }
-
   closeModal('scanModal');
   alert('导入成功');
 }
 
-/* ---------- 备份与导入 ---------- */
+/* ---------- 备份 ---------- */
 function exportBackup() {
   const data = {
-    version: 3,
+    version: 4,
     exportedAt: Date.now(),
     inventory: items,
     arrivals: arrivals
@@ -1394,14 +1531,12 @@ function exportBackup() {
   a.click();
   URL.revokeObjectURL(url);
 }
-
 function openBackupModal() {
   document.getElementById('backupFileInput').value = '';
   document.getElementById('backupTextarea').value = '';
   document.querySelector('input[name="importMode"][value="overwrite"]').checked = true;
   document.getElementById('backupModal').classList.remove('hidden');
 }
-
 function handleBackupFile(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -1413,38 +1548,28 @@ function handleBackupFile(event) {
   reader.onerror = () => alert('读取文件失败');
   reader.readAsText(file);
 }
-
 function fillYesterdayBackup() {
   document.getElementById('backupTextarea').value = JSON.stringify(YESTERDAY_BACKUP, null, 2);
   document.querySelector('input[name="importMode"][value="overwrite"]').checked = true;
   alert('已填入昨天16款备份内容，点“确认导入”恢复。');
 }
-
 function confirmImportBackup() {
   const text = (document.getElementById('backupTextarea').value || '').trim();
   if (!text) { alert('请先选择备份文件，或粘贴备份内容'); return; }
-
   let data;
-  try {
-    data = JSON.parse(text);
-  } catch (e) {
-    alert('解析失败：不是有效的 JSON 备份内容');
-    return;
-  }
+  try { data = JSON.parse(text); }
+  catch (e) { alert('解析失败：不是有效的 JSON 备份内容'); return; }
 
   const modeEl = document.querySelector('input[name="importMode"]:checked');
   const mode = modeEl ? modeEl.value : 'overwrite';
 
   let invList = [];
   let arrList = null;
-
   if (Array.isArray(data)) {
     invList = data.map(normalizeInventoryItem);
   } else if (data && Array.isArray(data.inventory)) {
     invList = data.inventory.map(normalizeInventoryItem);
-    if (Array.isArray(data.arrivals)) {
-      arrList = data.arrivals.map(normalizeArrival);
-    }
+    if (Array.isArray(data.arrivals)) arrList = data.arrivals.map(normalizeArrival);
   } else {
     alert('格式不对：既不是旧版数组，也不是新版备份对象');
     return;
@@ -1455,26 +1580,18 @@ function confirmImportBackup() {
     items = invList;
     if (arrList) arrivals = arrList;
   } else {
-    // 合并：按款号去重，备份里较新的覆盖旧记录，缺的补入
     invList.forEach(newItem => {
       const style = (newItem.style || '').trim();
-      if (!style) {
-        items.push(newItem);
-        return;
-      }
+      if (!style) { items.push(newItem); return; }
       const idx = items.findIndex(x => (x.style || '').trim() === style);
-      if (idx === -1) {
-        items.push(newItem);
-      } else if ((newItem.lastModified || 0) > (items[idx].lastModified || 0)) {
+      if (idx === -1) items.push(newItem);
+      else if ((newItem.lastModified || 0) > (items[idx].lastModified || 0)) {
         items[idx] = { ...newItem, img: items[idx].img || newItem.img };
       }
     });
-
     if (arrList) {
       const existIds = new Set(arrivals.map(x => x.id));
-      arrList.forEach(a => {
-        if (!existIds.has(a.id)) arrivals.push(a);
-      });
+      arrList.forEach(a => { if (!existIds.has(a.id)) arrivals.push(a); });
     }
   }
 
@@ -1486,21 +1603,6 @@ function confirmImportBackup() {
   alert(`导入成功：当前库存 ${items.length} 条，来货记录 ${arrivals.length} 条`);
 }
 
-function normalizeInventoryItem(item) {
-  return {
-    id: item.id || 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    style: item.style || '',
-    img: item.img || '',
-    qty: {
-      M: Number(item.qty && item.qty.M) || 0,
-      L: Number(item.qty && item.qty.L) || 0,
-      XL: Number(item.qty && item.qty.XL) || 0,
-      XXL: Number(item.qty && item.qty.XXL) || 0
-    },
-    lastModified: item.lastModified || Date.now()
-  };
-}
-
 function clearAll() {
   if (!confirm('确定清空全部库存记录吗？建议先导出备份。')) return;
   if (!confirm('再次确认清空库存？')) return;
@@ -1508,7 +1610,6 @@ function clearAll() {
   saveInventory();
   renderInventory();
 }
-
 function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
 init();
