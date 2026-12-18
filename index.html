@@ -9,17 +9,17 @@
   input, select, textarea { min-width: 0; }
   body {
     margin: 0;
-    padding: 12px 12px 80px;
+    padding: 10px 10px 76px;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
     background: linear-gradient(180deg, #f0f4f8 0%, #f8fafc 100%);
     color: #1e293b;
   }
   .app { max-width: 1040px; margin: 0 auto; }
-  h1 { font-size: 19px; margin: 4px 0 12px; text-align: center; font-weight: 700; color: #0f172a; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  h1 { font-size: 18px; margin: 2px 0 10px; text-align: center; font-weight: 700; color: #0f172a; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
   button, .file-btn {
-    border: none; border-radius: 10px; padding: 9px 13px;
-    font-size: 14px; font-weight: 500; cursor: pointer;
+    border: none; border-radius: 9px; padding: 8px 12px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
     background: #2563eb; color: #fff;
     box-shadow: 0 1px 2px rgba(37,99,235,.22);
   }
@@ -29,21 +29,21 @@
   }
   button.success { background: #16a34a; }
   button.danger { background: #fff; color: #dc2626; border: 1px solid #fecaca; box-shadow: none; }
-  button.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  button.sm { padding: 5px 8px; font-size: 12px; border-radius: 7px; }
 
   .table-wrap {
-    background: #fff; border-radius: 16px; overflow-x: auto;
+    background: #fff; border-radius: 14px; overflow-x: auto;
     box-shadow: 0 4px 16px rgba(15,23,42,.06);
     -webkit-overflow-scrolling: touch; border: 1px solid #eef2f7;
   }
   table { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: fixed; }
-  th, td { border-bottom: 1px solid #eef2f7; text-align: center; padding: 6px 3px; vertical-align: middle; }
+  th, td { border-bottom: 1px solid #eef2f7; text-align: center; padding: 5px 2px; vertical-align: middle; }
   th {
-    background: #f8fafc; font-size: 13px; font-weight: 600; color: #475569;
-    padding: 10px 2px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 2;
+    background: #f8fafc; font-size: 12px; font-weight: 600; color: #475569;
+    padding: 8px 2px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 2;
   }
-  .th-sub { font-weight: 400; color: #94a3b8; font-size: 11px; }
-  td { height: 72px; }
+  .th-sub { font-weight: 400; color: #94a3b8; font-size: 10px; }
+  td { height: 64px; }
   .col-style { width: 86px; }
   .col-img { width: 86px; }
   .col-size { width: 60px; }
@@ -53,23 +53,29 @@
 
   input.style-input {
     width: 100%; border: none; background: transparent; text-align: center;
-    font-size: 16px; font-weight: 600; outline: none; padding: 6px 2px; color: #0f172a;
+    font-size: 15px; font-weight: 600; outline: none; padding: 5px 2px; color: #0f172a;
   }
   input.style-input::placeholder { color: #cbd5e1; font-weight: 400; }
 
   .qty-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   input.qty-input {
-    width: 100%; max-width: 48px; border: 1px solid transparent; background: #f1f5f9;
-    border-radius: 7px; text-align: center; font-size: 15px; font-weight: 600;
-    outline: none; padding: 6px 0; color: #1e293b;
+    width: 100%; max-width: 46px; border: 1px solid transparent; background: #f1f5f9;
+    border-radius: 7px; text-align: center; font-size: 14px; font-weight: 600;
+    outline: none; padding: 5px 0; color: #1e293b;
   }
   input.qty-input:focus { border-color: #2563eb; background: #fff; }
-  input[type=number]::-webkit-inner-spin-button,
-  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-  input[type=number] { -moz-appearance: textfield; }
+  input.qty-input.high-display {
+    background: #f0fdf4;
+    color: transparent;
+  }
+  input.qty-input.high-display::placeholder {
+    color: #16a34a;
+    font-size: 18px;
+    font-weight: 800;
+  }
 
   .qty-flag {
-    font-size: 10px; font-weight: 700; line-height: 1.15; min-height: 14px;
+    font-size: 10px; font-weight: 700; line-height: 1.15; min-height: 13px;
     display: inline-block; padding: 1px 4px; border-radius: 4px;
     white-space: nowrap; cursor: pointer; user-select: none;
   }
@@ -79,97 +85,169 @@
   .qty-flag.off { color: #6b7280; background: #f3f4f6; }
 
   .img-box {
-    width: 52px; height: 52px; margin: 0 auto; border: 1.5px dashed #cbd5e1;
-    border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    color: #94a3b8; font-size: 11px; cursor: pointer; overflow: hidden; background: #f8fafc;
+    width: 48px; height: 48px; margin: 0 auto; border: 1.5px dashed #cbd5e1;
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    color: #94a3b8; font-size: 10px; cursor: pointer; overflow: hidden; background: #f8fafc;
   }
   .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .days-badge {
-    display: inline-block; padding: 4px 8px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; background: #eff6ff; color: #2563eb; white-space: nowrap;
+    display: inline-block; padding: 3px 7px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; background: #eff6ff; color: #2563eb; white-space: nowrap;
   }
   .days-badge.warn { background: #fef2f2; color: #dc2626; }
 
   .del-btn {
-    background: transparent; color: #cbd5e1; font-size: 22px;
-    padding: 4px 6px; line-height: 1; border: none; cursor: pointer;
+    background: transparent; color: #cbd5e1; font-size: 20px;
+    padding: 3px 5px; line-height: 1; border: none; cursor: pointer;
   }
 
-  .tips { margin-top: 10px; font-size: 12px; color: #94a3b8; line-height: 1.7; padding: 0 4px; }
+  .tips { margin-top: 8px; font-size: 11px; color: #94a3b8; line-height: 1.6; padding: 0 2px; }
   .tips strong { color: #64748b; }
 
   .sub-tabs {
-    display: flex; gap: 8px; margin-bottom: 12px;
-    background: #e2e8f0; padding: 4px; border-radius: 12px;
+    display: flex; gap: 6px; margin-bottom: 9px;
+    background: #e2e8f0; padding: 3px; border-radius: 10px;
   }
   .sub-tab {
-    flex: 1; text-align: center; padding: 9px 6px; border-radius: 9px;
-    font-size: 13px; font-weight: 600; color: #64748b; cursor: pointer;
+    flex: 1; text-align: center; padding: 7px 4px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; color: #64748b; cursor: pointer;
   }
-  .sub-tab.active { background: #fff; color: #2563eb; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .sub-tab.active { background: #fff; color: #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 
   .panel {
-    background: #fff; border-radius: 14px; padding: 12px;
+    background: #fff; border-radius: 12px; padding: 10px;
     border: 1px solid #eef2f7; box-shadow: 0 2px 8px rgba(15,23,42,.04);
-    margin-bottom: 12px;
+    margin-bottom: 9px;
   }
   .panel-title {
-    font-weight: 700; font-size: 15px; color: #0f172a;
-    margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 14px; color: #0f172a;
+    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
   }
-  .date-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .date-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
   .date-bar input[type="date"] {
-    border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; font-size: 14px; outline: none;
+    border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px; font-size: 13px; outline: none;
   }
   .summary-line {
-    font-size: 13px; color: #475569; background: #f8fafc; border-radius: 8px;
-    padding: 8px 10px; margin-bottom: 10px; line-height: 1.6;
+    font-size: 12px; color: #475569; background: #f8fafc; border-radius: 7px;
+    padding: 6px 8px; margin-bottom: 8px; line-height: 1.5;
   }
   .summary-line strong { color: #0f172a; }
 
+  /* 紧凑当天记录：一行文字 */
   .day-row {
-    border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; margin-bottom: 8px;
+    border: 1px solid #e8eef6;
+    border-radius: 8px;
+    padding: 6px 8px;
+    margin-bottom: 5px;
     background: #fff;
+    font-size: 13px;
   }
-  .day-row.done { background: #f8fafc; opacity: .75; }
-  .day-row-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
-  .day-row-top input.style { flex: 1; min-width: 70px; }
+  .day-row.done {
+    background: #f8fafc;
+    border-color: #eef2f7;
+  }
+  .day-line-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    line-height: 1.45;
+  }
+  .day-style {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 13px;
+  }
+  .day-qty {
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #eff6ff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+    white-space: pre;
+    font-size: 13px;
+  }
+  .day-total {
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  .day-edit {
+    margin-top: 6px;
+    padding: 6px;
+    background: #f8fafc;
+    border-radius: 7px;
+    border: 1px solid #e2e8f0;
+  }
+  .day-edit-row {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .day-edit-bottom {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
   input.mini {
-    border: 1px solid #e2e8f0; border-radius: 7px; padding: 7px 5px;
-    font-size: 14px; outline: none; text-align: center; width: 100%; background: #fff;
+    border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 3px;
+    font-size: 12px; outline: none; text-align: center; width: 100%; background: #fff;
   }
-  input.style { text-align: left; font-weight: 600; }
-  .sizes-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
-  .size-field label { display: block; font-size: 11px; color: #64748b; text-align: center; margin-bottom: 3px; }
-  .day-row-bottom { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .day-row-bottom input.note { flex: 1; min-width: 100px; text-align: left; }
-  .qty-calc { font-size: 11px; color: #16a34a; text-align: center; margin-top: 2px; min-height: 14px; }
 
   .date-group {
-    border: 1px solid #eef2f7; border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+    border: 1px solid #eef2f7; border-radius: 10px; margin-bottom: 6px; overflow: hidden;
   }
   .date-group-head {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 12px; background: #f8fafc; cursor: pointer; font-weight: 600; font-size: 14px;
+    padding: 8px 10px; background: #f8fafc; cursor: pointer; font-weight: 600; font-size: 13px;
   }
-  .date-group-head .meta { font-size: 12px; color: #64748b; font-weight: 400; }
+  .date-group-head .meta { font-size: 11px; color: #64748b; font-weight: 400; }
 
-  .style-select-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .style-select-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
   .style-select-row select {
-    flex: 1; min-width: 140px; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 9px; font-size: 15px; outline: none; background: #fff; font-weight: 600;
+    flex: 1; min-width: 130px; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 7px; font-size: 14px; outline: none; background: #fff; font-weight: 600;
   }
-  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-  .stat-box { background: #f8fafc; border-radius: 10px; padding: 9px 10px; }
-  .stat-box .k { font-size: 12px; color: #64748b; }
-  .stat-box .v { font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 2px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
+  .stat-box { background: #f8fafc; border-radius: 8px; padding: 7px 8px; }
+  .stat-box .k { font-size: 11px; color: #64748b; }
+  .stat-box .v { font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 2px; line-height: 1.35; }
 
-  .style-history-table { width: 100%; min-width: 0; table-layout: auto; font-size: 13px; }
-  .style-history-table th, .style-history-table td { padding: 6px 3px; }
-  .style-history-table input { padding: 5px 2px; font-size: 13px; }
+  /* 按款号历史文字行 */
+  .history-list { display: flex; flex-direction: column; }
+  .history-line {
+    padding: 7px 1px;
+    border-bottom: 1px solid #eef2f7;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.45;
+  }
+  .history-line:last-child { border-bottom: none; }
+  .history-row-main {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  }
+  .h-date { font-weight: 700; color: #0f172a; font-size: 13px; }
+  .h-qty { color: #475569; font-size: 12px; }
+  .h-total { font-weight: 700; color: #2563eb; font-size: 12px; }
+  .h-actions { display: inline-flex; gap: 4px; margin-left: auto; align-items: center; }
+  .link-btn {
+    background: transparent; border: none; padding: 2px 3px;
+    font-size: 12px; color: #2563eb; box-shadow: none; cursor: pointer; font-weight: 600;
+  }
+  .link-btn.danger { color: #dc2626; }
+  .link-btn.success { color: #16a34a; }
+  .history-edit {
+    margin-top: 6px; padding: 6px; background: #f8fafc; border-radius: 7px;
+    border: 1px solid #e2e8f0;
+  }
+  .history-edit-row {
+    display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); gap: 4px; margin-bottom: 5px;
+  }
 
-  .status-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+  .status-tag { font-size: 10px; padding: 1px 5px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
   .status-tag.pending { background: #fff7ed; color: #c2410c; }
   .status-tag.done { background: #f0fdf4; color: #15803d; }
 
@@ -179,11 +257,11 @@
     border-top: 1px solid #e2e8f0; display: flex; max-width: 1040px; margin: 0 auto;
   }
   .nav-item {
-    flex: 1; text-align: center; padding: 9px 4px 8px;
-    font-size: 12px; color: #64748b; cursor: pointer; font-weight: 600;
+    flex: 1; text-align: center; padding: 8px 3px 7px;
+    font-size: 11px; color: #64748b; cursor: pointer; font-weight: 600;
   }
   .nav-item.active { color: #2563eb; }
-  .nav-item .ico { display: block; font-size: 18px; line-height: 1.2; }
+  .nav-item .ico { display: block; font-size: 17px; line-height: 1.2; }
 
   .modal {
     position: fixed; inset: 0; background: rgba(15,23,42,.55);
@@ -192,64 +270,64 @@
   }
   .modal.hidden { display: none; }
   .modal-content {
-    background: #fff; border-radius: 16px; padding: 14px;
+    background: #fff; border-radius: 14px; padding: 12px;
     max-width: 96vw; max-height: 92vh; overflow: auto;
     box-shadow: 0 10px 40px rgba(0,0,0,.2); width: 560px;
   }
-  .modal-content p { margin: 0 0 10px; font-size: 14px; color: #475569; }
+  .modal-content p { margin: 0 0 9px; font-size: 13px; color: #475569; }
   #exportPreview {
     max-width: 100%; max-height: 58vh; display: block;
-    margin: 0 auto 12px; border: 1px solid #eef2f7; border-radius: 8px;
+    margin: 0 auto 10px; border: 1px solid #eef2f7; border-radius: 8px;
   }
-  .modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .modal-actions { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
   .modal-actions a {
     text-decoration: none; background: #2563eb; color: #fff;
-    border-radius: 10px; padding: 9px 15px; font-size: 14px; font-weight: 500;
+    border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 500;
   }
   .scan-photo-wrap {
-    margin-bottom: 10px; text-align: center; background: #f8fafc;
-    border-radius: 10px; padding: 8px; border: 1px dashed #cbd5e1;
+    margin-bottom: 8px; text-align: center; background: #f8fafc;
+    border-radius: 9px; padding: 7px; border: 1px dashed #cbd5e1;
   }
-  .scan-photo-wrap img { max-width: 100%; max-height: 240px; border-radius: 8px; display: block; margin: 0 auto; }
-  .scan-row { border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; margin-bottom: 8px; }
-  .scan-row-grid { display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); gap: 5px; }
+  .scan-photo-wrap img { max-width: 100%; max-height: 230px; border-radius: 8px; display: block; margin: 0 auto; }
+  .scan-row { border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px; margin-bottom: 7px; }
+  .scan-row-grid { display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); gap: 4px; }
   .scan-row-grid input {
     width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;
-    padding: 6px 3px; text-align: center; font-size: 14px; outline: none;
+    padding: 5px 2px; text-align: center; font-size: 13px; outline: none;
   }
 
   .backup-box {
-    background: #f8fafc; border-radius: 10px; padding: 10px;
-    border: 1px dashed #cbd5e1; margin-bottom: 10px;
+    background: #f8fafc; border-radius: 9px; padding: 9px;
+    border: 1px dashed #cbd5e1; margin-bottom: 8px;
   }
   .backup-box label {
-    display: block; font-size: 13px; color: #475569; margin-bottom: 6px; font-weight: 600;
+    display: block; font-size: 12px; color: #475569; margin-bottom: 5px; font-weight: 600;
   }
   .backup-textarea {
-    width: 100%; height: 110px; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 8px; font-size: 12px; outline: none; resize: vertical;
+    width: 100%; height: 100px; border: 1px solid #e2e8f0; border-radius: 7px;
+    padding: 7px; font-size: 12px; outline: none; resize: vertical;
     font-family: monospace; background: #fff;
   }
   .radio-row {
-    display: flex; gap: 14px; margin: 8px 0 12px; font-size: 13px; color: #334155;
+    display: flex; gap: 12px; margin: 7px 0 10px; font-size: 12px; color: #334155;
     flex-wrap: wrap;
   }
   .radio-row label { display: flex; align-items: center; gap: 4px; }
 
-  /* 手机版尺寸优化 */
+  /* 手机版进一步压缩尺寸 */
   @media (max-width: 640px) {
-    body { padding: 6px 6px 76px; }
-    h1 { font-size: 16px; margin: 2px 0 8px; }
-    .toolbar { gap: 6px; margin-bottom: 8px; }
-    button, .file-btn { padding: 8px 10px; font-size: 13px; border-radius: 8px; }
-    button.sm { padding: 6px 8px; font-size: 12px; }
+    body { padding: 5px 5px 72px; }
+    h1 { font-size: 15px; margin: 1px 0 6px; }
+    .toolbar { gap: 4px; margin-bottom: 6px; }
+    button, .file-btn { padding: 6px 8px; font-size: 11px; border-radius: 7px; }
+    button.sm { padding: 4px 7px; font-size: 11px; }
 
-    .table-wrap { border-radius: 10px; overflow-x: auto; }
+    .table-wrap { border-radius: 9px; }
     table { min-width: 0; width: 100%; table-layout: fixed; }
-    th, td { padding: 4px 1px; }
-    th { font-size: 11px; padding: 6px 1px; }
-    .th-sub { font-size: 9px; }
-    td { height: 62px; }
+    th, td { padding: 3px 1px; }
+    th { font-size: 10px; padding: 5px 1px; }
+    .th-sub { font-size: 8px; }
+    td { height: 56px; }
 
     .col-style { width: 14%; }
     .col-img { width: 11%; }
@@ -258,33 +336,41 @@
     .col-days { width: 17%; }
     .col-op { width: 8%; }
 
-    input.style-input { font-size: 14px; padding: 4px 0; }
-    .qty-cell { gap: 1px; }
-    input.qty-input {
-      max-width: 38px; font-size: 14px; padding: 5px 0; border-radius: 6px;
-    }
-    .qty-flag {
-      font-size: 9px; padding: 1px 2px; border-radius: 3px; line-height: 1.1;
-      max-width: 100%;
-    }
-    .img-box { width: 34px; height: 34px; border-radius: 7px; font-size: 9px; }
-    .days-badge { font-size: 10px; padding: 2px 4px; }
-    .del-btn { font-size: 18px; padding: 2px 2px; }
+    input.style-input { font-size: 13px; padding: 3px 0; }
+    input.qty-input { max-width: 36px; font-size: 13px; padding: 4px 0; border-radius: 6px; }
+    input.qty-input.high-display::placeholder { font-size: 16px; }
+    .qty-flag { font-size: 9px; padding: 1px 2px; }
+    .img-box { width: 32px; height: 32px; border-radius: 6px; font-size: 8px; }
+    .days-badge { font-size: 9px; padding: 2px 4px; }
+    .del-btn { font-size: 17px; padding: 2px; }
 
-    .tips { font-size: 11px; line-height: 1.5; }
-    .sub-tab { font-size: 12px; padding: 8px 4px; }
-    .panel { padding: 10px; border-radius: 12px; }
-    .panel-title { font-size: 14px; }
-    .summary-line { font-size: 12px; padding: 7px 8px; }
-    .sizes-4 { gap: 4px; }
-    input.mini { padding: 6px 3px; font-size: 13px; }
-    .stat-grid { gap: 6px; }
-    .stat-box { padding: 8px; }
-    .stat-box .v { font-size: 14px; }
-    .style-history-table { font-size: 12px; }
-    .style-history-table th, .style-history-table td { padding: 5px 2px; }
-    .nav-item { font-size: 11px; padding: 8px 2px 7px; }
-    .nav-item .ico { font-size: 17px; }
+    .tips { font-size: 10px; line-height: 1.45; }
+    .sub-tab { font-size: 11px; padding: 6px 3px; }
+    .panel { padding: 8px; border-radius: 10px; margin-bottom: 7px; }
+    .panel-title { font-size: 13px; margin-bottom: 6px; }
+    .summary-line { font-size: 11px; padding: 5px 7px; margin-bottom: 6px; }
+    .day-row { padding: 5px 7px; margin-bottom: 4px; font-size: 12px; }
+    .day-style { font-size: 12px; }
+    .day-qty { font-size: 12px; padding: 1px 5px; }
+    .day-total { font-size: 11px; }
+    .day-edit { padding: 5px; margin-top: 5px; }
+    .day-edit-row { gap: 3px; }
+    .day-edit-row input { font-size: 11px; padding: 4px 2px; }
+
+    .stat-grid { gap: 5px; }
+    .stat-box { padding: 6px 7px; }
+    .stat-box .k { font-size: 10px; }
+    .stat-box .v { font-size: 12px; }
+    .history-line { font-size: 12px; padding: 6px 1px; }
+    .h-date { font-size: 12px; }
+    .h-qty { font-size: 11px; }
+    .h-total { font-size: 11px; }
+    .link-btn { font-size: 11px; padding: 2px; }
+    .history-edit { padding: 5px; margin-top: 5px; }
+    .history-edit-row { gap: 3px; }
+    .history-edit-row input { font-size: 11px; padding: 4px 1px; }
+    .nav-item { font-size: 10px; padding: 7px 2px 6px; }
+    .nav-item .ico { font-size: 16px; }
   }
 
   @media (max-width: 360px) {
@@ -293,7 +379,7 @@
     th[colspan="4"] { width: 52%; }
     .col-days { width: 17%; }
     .col-op { width: 8%; }
-    input.qty-input { max-width: 34px; font-size: 13px; }
+    input.qty-input { max-width: 32px; font-size: 12px; }
     .qty-flag { font-size: 8px; }
   }
 </style>
@@ -334,11 +420,8 @@
     </div>
 
     <div class="tips">
-      <strong>符号说明：</strong>数量为 0 显示红色 <span style="color:#dc2626">×</span>；
-      <strong>点一下 × 可标记“不做了”</strong>，标记后会显示
-      <span style="color:#d97706">×→数量</span>（参考下码）或
-      <span style="color:#d97706">×←数量</span>（参考上码），再点一次取消；
-      数量 ≥ 50 显示 <span style="color:#16a34a">✔50+</span>。
+      <strong>符号：</strong>数量 0 显示红色 <span style="color:#dc2626">×</span>，点一下可标记“不做了”显示 <span style="color:#d97706">×→/×←</span>；
+      数量 <strong>≥50 直接显示绿色 ✔</strong>（点输入框才显示数字可修改）。
     </div>
   </div>
 
@@ -357,13 +440,13 @@
     <div id="arrival-bydate">
       <div class="panel">
         <div class="date-bar">
-          <span style="font-size:14px;font-weight:600;">来货日期：</span>
+          <span style="font-size:12px;font-weight:600;">来货日期：</span>
           <input type="date" id="selectedDate" onchange="onDateChange(this.value)">
           <button class="sm" onclick="setDateToday()">今天</button>
           <button class="sm secondary" onclick="openScanModal('arrival')">📷 扫描纸单</button>
         </div>
         <div class="summary-line" id="daySummary"></div>
-        <div class="toolbar" style="margin-bottom:8px;">
+        <div class="toolbar" style="margin-bottom:6px;">
           <button class="sm" onclick="addArrivalForSelectedDate()">＋ 当天加一个款</button>
           <button class="sm success" onclick="importDateToInventory(selectedDate)">当天全部入库</button>
         </div>
@@ -388,20 +471,7 @@
           <span id="styleHistoryTitle">来货日期明细</span>
           <button class="sm" onclick="addArrivalForSelectedStyle()">＋ 给该款加一笔</button>
         </div>
-        <div class="table-wrap" style="box-shadow:none;">
-          <table class="style-history-table" id="styleHistoryTable">
-            <thead>
-              <tr>
-                <th style="width:90px;">日期</th>
-                <th>M</th><th>L</th><th>XL</th><th>XXL</th>
-                <th>合计</th>
-                <th style="width:70px;">状态</th>
-                <th style="width:40px;">删</th>
-              </tr>
-            </thead>
-            <tbody id="styleHistoryBody"></tbody>
-          </table>
-        </div>
+        <div id="styleHistoryList" class="history-list"></div>
       </div>
     </div>
   </div>
@@ -434,9 +504,9 @@
     <p><strong>扫描纸单</strong>：拍照/选图后尝试识别数字，可对照照片手动修改再导入。</p>
     <div class="scan-photo-wrap">
       <input id="scanFile" type="file" accept="image/*" capture="environment" onchange="handleScanPhoto(event)">
-      <div id="scanPhotoPreview" style="color:#94a3b8;font-size:13px;padding:8px;">点击选择照片或拍照</div>
+      <div id="scanPhotoPreview" style="color:#94a3b8;font-size:12px;padding:6px;">点击选择照片或拍照</div>
     </div>
-    <div class="modal-actions" style="margin-bottom:10px;">
+    <div class="modal-actions" style="margin-bottom:8px;">
       <button class="secondary" onclick="addScanRow()">＋ 手动加一行</button>
       <button class="secondary" onclick="runOcrOnScanPhoto()">尝试识别照片数字</button>
     </div>
@@ -451,14 +521,11 @@
 <!-- 导入备份弹窗 -->
 <div id="backupModal" class="modal hidden">
   <div class="modal-content">
-    <p><strong>📥 导入备份</strong>：支持你之前导出的 JSON 文件（旧版数组格式、新版格式都行）。</p>
+    <p><strong>📥 导入备份</strong>：支持之前导出的 JSON 文件。</p>
 
     <div class="backup-box">
       <label>方式1：选择备份文件（.json）</label>
-      <input id="backupFileInput" type="file" accept="*/*" onchange="handleBackupFile(event)" style="width:100%;font-size:13px;">
-      <div style="font-size:12px;color:#94a3b8;margin-top:6px;">
-        提示：安卓/微信里如果选不到文件，可用下面“粘贴备份内容”。
-      </div>
+      <input id="backupFileInput" type="file" accept="*/*" onchange="handleBackupFile(event)" style="width:100%;font-size:12px;">
     </div>
 
     <div class="backup-box">
@@ -471,7 +538,7 @@
       <label><input type="radio" name="importMode" value="merge"> 合并导入</label>
     </div>
 
-    <div class="toolbar" style="margin-bottom:10px;">
+    <div class="toolbar" style="margin-bottom:8px;">
       <button class="secondary" onclick="fillYesterdayBackup()">载入昨天16款备份</button>
       <button class="success" onclick="confirmImportBackup()">确认导入</button>
     </div>
@@ -496,6 +563,8 @@ let currentPage = 'inventory';
 let arrivalTab = 'bydate';
 let selectedDate = todayStr();
 let selectedStyle = '';
+let expandedDayRowId = null;
+let expandedStyleHistoryId = null;
 let scanTarget = 'inventory';
 let scanPhotoData = '';
 let scanRowsData = [];
@@ -552,6 +621,14 @@ function escapeHtml(s) {
 }
 function escapeAttr(s) { return escapeHtml(s); }
 
+function smartQtyFocus(el) {
+  if (el.value.trim() === '0') el.value = '';
+  if (/^\d+$/.test(el.value)) {
+    setTimeout(() => { try { el.select(); } catch (_) {} }, 20);
+  }
+}
+function smartQtyBlur(el) {}
+
 function normalizeInventoryItem(item) {
   return {
     id: item.id || 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -601,16 +678,16 @@ function init() {
 
   if (arrivals.length === 0) {
     arrivals = [
-      {
+      normalizeArrival({
         id: 'arr_s1',
         date: todayStr(),
-        style: '313',
-        qty: { M: 51, L: 92, XL: 0, XXL: 51 },
-        qtyRaw: { M: '51', L: '92', XL: '', XXL: '51' },
-        note: '示例',
+        style: '301',
+        qty: { M: 3, L: 3, XL: 4, XXL: 5 },
+        qtyRaw: { M: '3', L: '3', XL: '4', XXL: '5' },
+        note: '',
         status: 'pending',
         createdAt: Date.now()
-      }
+      })
     ];
     saveArrivals();
   }
@@ -625,12 +702,15 @@ function init() {
 function normalizeArrival(a) {
   const qtyRaw = a.qtyRaw || {};
   const qty = { M: 0, L: 0, XL: 0, XXL: 0 };
+  const cleanRaw = { M: '', L: '', XL: '', XXL: '' };
   SIZES.forEach(s => {
-    if (qtyRaw[s] != null && qtyRaw[s] !== '') {
-      qty[s] = parseQtyExpr(qtyRaw[s]);
+    let rawVal = qtyRaw[s];
+    if (rawVal != null && String(rawVal).trim() !== '' && String(rawVal).trim() !== '0') {
+      qty[s] = parseQtyExpr(rawVal);
+      cleanRaw[s] = String(rawVal);
     } else {
       qty[s] = Number(a.qty && a.qty[s]) || 0;
-      qtyRaw[s] = (a.qty && a.qty[s] != null) ? String(a.qty[s]) : '';
+      cleanRaw[s] = qty[s] > 0 ? String(qty[s]) : '';
     }
   });
   return {
@@ -638,7 +718,7 @@ function normalizeArrival(a) {
     date: a.date || todayStr(),
     style: (a.style || '').trim(),
     qty,
-    qtyRaw,
+    qtyRaw: cleanRaw,
     note: a.note || '',
     status: a.status === 'done' ? 'done' : 'pending',
     createdAt: a.createdAt || Date.now(),
@@ -684,7 +764,27 @@ function daysBadgeHtml(ts) {
   return `<span class="days-badge ${d >= WARN_DAYS ? 'warn' : ''}">${d}天</span>`;
 }
 
-/* ---------- 库存渲染 ---------- */
+/* ---------- 库存页 ---------- */
+function syncInventoryQtyInput(input, item, size, focused) {
+  const val = Number(item.qty[size]) || 0;
+  input.dataset.real = String(val);
+  if (!focused && val >= HIGH_QTY) {
+    input.value = '';
+    input.placeholder = '✔';
+    input.classList.add('high-display');
+    input.dataset.high = '1';
+  } else {
+    input.classList.remove('high-display');
+    input.placeholder = '0';
+    input.dataset.high = '0';
+    if (focused) {
+      input.value = String(val);
+    } else {
+      input.value = val === 0 ? '0' : String(val);
+    }
+  }
+}
+
 function renderInventory() {
   const tbody = document.getElementById('tbody');
   tbody.innerHTML = '';
@@ -738,13 +838,29 @@ function renderInventory() {
 
       const input = document.createElement('input');
       input.className = 'qty-input';
-      input.type = 'number';
-      input.min = '0';
-      input.step = '1';
+      input.type = 'text';
       input.inputMode = 'numeric';
-      input.value = Number(item.qty[size]) || 0;
+      input.dataset.size = size;
+      syncInventoryQtyInput(input, item, size, false);
+
+      input.onfocus = () => {
+        const val = Number(item.qty[size]) || 0;
+        if (val === 0) {
+          input.value = '';
+          input.placeholder = '0';
+        } else {
+          input.value = String(val);
+          input.placeholder = '0';
+          setTimeout(() => { try { input.select(); } catch (_) {} }, 30);
+        }
+        input.classList.remove('high-display');
+        input.dataset.high = '0';
+      };
+
       input.oninput = e => {
-        const val = Math.max(0, parseInt(e.target.value || '0', 10) || 0);
+        let raw = e.target.value.replace(/[^\d]/g, '');
+        if (raw !== e.target.value) e.target.value = raw;
+        const val = Math.max(0, parseInt(raw || '0', 10) || 0);
         item.qty[size] = val;
         if (val > 0) {
           if (!item.stopped) item.stopped = { M: false, L: false, XL: false, XXL: false };
@@ -753,12 +869,18 @@ function renderInventory() {
         touchInventory(item);
         updateRowQtyFlags(item);
       };
-      input.onblur = e => { e.target.value = item.qty[size]; };
+
+      input.onblur = () => {
+        const val = Number(item.qty[size]) || 0;
+        syncInventoryQtyInput(input, item, size, false);
+        updateRowQtyFlags(item);
+      };
 
       const flag = document.createElement('span');
       flag.className = 'qty-flag';
       flag.dataset.size = size;
       flag.onclick = () => toggleStopped(item.id, size);
+
       cell.appendChild(input);
       cell.appendChild(flag);
       td.appendChild(cell);
@@ -789,7 +911,6 @@ function renderInventory() {
   });
 }
 
-/* 点击徽章切换“不做了” */
 function toggleStopped(id, size) {
   const item = items.find(x => x.id === id);
   if (!item) return;
@@ -804,35 +925,26 @@ function toggleStopped(id, size) {
   updateRowQtyFlags(item);
 }
 
-/*
-  显示规则：
-  1. 数量 >= 50：✔50+
-  2. 数量 = 0 且 未标记“不做了”：红色 ×
-  3. 数量 = 0 且 已标记“不做了”：
-     - 下码有货：×→数量
-     - 下码无货、上码有货：×←数量
-     - 上下都无货：×停
-  4. 0 < 数量 < 50：不显示徽章
-*/
 function computeQtyFlag(item, idx) {
   const size = SIZES[idx];
   const qty = Number(item.qty[size]) || 0;
 
   if (qty === 0) {
     const isStopped = !!(item.stopped && item.stopped[size]);
+    const fmtRef = q => q >= HIGH_QTY ? '✔' : String(q);
     if (isStopped) {
       if (idx < SIZES.length - 1) {
         const nextSize = SIZES[idx + 1];
         const nextQty = Number(item.qty[nextSize]) || 0;
         if (nextQty > 0) {
-          return { cls: 'arrow', text: `×→${nextQty}`, title: `${size}不做了，参考下码${nextSize}:${nextQty}` };
+          return { cls: 'arrow', text: `×→${fmtRef(nextQty)}`, title: `${size}不做了，参考下码${nextSize}` };
         }
       }
       if (idx > 0) {
         const prevSize = SIZES[idx - 1];
         const prevQty = Number(item.qty[prevSize]) || 0;
         if (prevQty > 0) {
-          return { cls: 'arrow', text: `×←${prevQty}`, title: `${size}不做了，参考上码${prevSize}:${prevQty}` };
+          return { cls: 'arrow', text: `×←${fmtRef(prevQty)}`, title: `${size}不做了，参考上码${prevSize}` };
         }
       }
       return { cls: 'off', text: '×停', title: `${size}不做了` };
@@ -841,7 +953,7 @@ function computeQtyFlag(item, idx) {
   }
 
   if (qty >= HIGH_QTY) {
-    return { cls: 'high', text: '✔50+', title: `${size}50件以上` };
+    return { cls: 'high', text: '', title: '50件以上（点输入框可看数字）' };
   }
   return { cls: '', text: '', title: '' };
 }
@@ -856,6 +968,7 @@ function updateRowQtyFlags(item) {
     flag.className = 'qty-flag ' + res.cls;
     flag.textContent = res.text;
     flag.title = res.title;
+    flag.style.visibility = res.text ? 'visible' : 'hidden';
   });
 }
 
@@ -892,14 +1005,19 @@ function getAllArrivalStyles() {
 }
 function findArrival(id) { return arrivals.find(x => x.id === id); }
 
-function onDateChange(val) { selectedDate = val || todayStr(); renderByDate(); }
+function onDateChange(val) {
+  selectedDate = val || todayStr();
+  expandedDayRowId = null;
+  renderByDate();
+}
 function setDateToday() {
   selectedDate = todayStr();
+  expandedDayRowId = null;
   document.getElementById('selectedDate').value = selectedDate;
   renderByDate();
 }
 function addArrivalForSelectedDate() {
-  arrivals.push(normalizeArrival({
+  const arr = normalizeArrival({
     id: 'arr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
     date: selectedDate || todayStr(),
     style: '',
@@ -908,8 +1026,15 @@ function addArrivalForSelectedDate() {
     note: '',
     status: 'pending',
     createdAt: Date.now()
-  }));
+  });
+  arrivals.push(arr);
+  expandedDayRowId = arr.id;
   saveArrivals();
+  renderByDate();
+}
+
+function toggleDayRowEdit(id) {
+  expandedDayRowId = expandedDayRowId === id ? null : id;
   renderByDate();
 }
 
@@ -933,10 +1058,9 @@ function renderByDate() {
 
   const rowsBox = document.getElementById('dayRows');
   if (!dayItems.length) {
-    rowsBox.innerHTML = `<div style="color:#94a3b8;font-size:13px;padding:8px 0;text-align:center;">这天还没有记录，点“当天加一个款”开始登记</div>`;
+    rowsBox.innerHTML = `<div style="color:#94a3b8;font-size:12px;padding:6px 0;text-align:center;">这天还没有记录，点“当天加一个款”开始登记</div>`;
   } else {
-    rowsBox.innerHTML = '';
-    dayItems.forEach(arr => rowsBox.appendChild(buildDayRow(arr)));
+    rowsBox.innerHTML = dayItems.map(buildDayRowHtml).join('');
   }
 
   const groups = {};
@@ -948,7 +1072,7 @@ function renderByDate() {
   const historyBox = document.getElementById('dateHistory');
 
   if (!dates.length) {
-    historyBox.innerHTML = `<div style="color:#94a3b8;font-size:13px;text-align:center;padding:8px;">暂无历史来货</div>`;
+    historyBox.innerHTML = `<div style="color:#94a3b8;font-size:12px;text-align:center;padding:6px;">暂无历史来货</div>`;
     return;
   }
 
@@ -959,81 +1083,91 @@ function renderByDate() {
       <div class="date-group">
         <div class="date-group-head" onclick="onDateChange('${date}')">
           <span>${formatDateCN(date)} <span class="meta">（${list.length}个款：${escapeHtml(stylesText)}）</span></span>
-          <span class="meta">点击查看 ›</span>
+          <span class="meta">查看 ›</span>
         </div>
       </div>
     `;
   }).join('');
 }
 
-function buildDayRow(arr) {
-  const div = document.createElement('div');
-  div.className = 'day-row' + (arr.status === 'done' ? ' done' : '');
-  div.dataset.id = arr.id;
+function buildDayRowHtml(arr) {
+  const qM = Number(arr.qty.M) || 0;
+  const qL = Number(arr.qty.L) || 0;
+  const qXL = Number(arr.qty.XL) || 0;
+  const qXXL = Number(arr.qty.XXL) || 0;
+  const total = qM + qL + qXL + qXXL;
+  const isEdit = expandedDayRowId === arr.id;
 
-  div.innerHTML = `
-    <div class="day-row-top">
-      <input class="mini style" type="text" placeholder="款号" value="${escapeAttr(arr.style)}"
-        ${arr.status === 'done' ? 'disabled' : ''}
-        oninput="onArrivalStyleInput('${arr.id}', this.value)">
-      <span class="status-tag ${arr.status === 'done' ? 'done' : 'pending'}">
-        ${arr.status === 'done' ? '已入库' : '待入库'}
-      </span>
-    </div>
-    <div class="sizes-4">
-      ${SIZES.map(s => `
-        <div class="size-field">
-          <label>${s}</label>
-          <input class="mini" type="text" inputmode="numeric" placeholder="0或80+13"
-            value="${escapeAttr(arr.qtyRaw[s] != null ? arr.qtyRaw[s] : (arr.qty[s] || ''))}"
-            ${arr.status === 'done' ? 'disabled' : ''}
-            oninput="onArrivalQtyInput('${arr.id}','${s}', this.value)">
-          <div class="qty-calc" id="calc_${arr.id}_${s}">${qtyCalcHint(arr, s)}</div>
-        </div>
-      `).join('')}
-    </div>
-    <div class="day-row-bottom">
-      <input class="mini note" type="text" placeholder="备注/供应商" value="${escapeAttr(arr.note)}"
-        ${arr.status === 'done' ? 'disabled' : ''}
-        oninput="onArrivalNoteInput('${arr.id}', this.value)">
-      ${arr.status !== 'done'
-        ? `<button class="sm success" onclick="importArrivalToInventory('${arr.id}')">入库</button>`
-        : ''}
-      <button class="sm danger" onclick="deleteArrival('${arr.id}')">删</button>
-    </div>
+  let html = `
+    <div class="day-row ${arr.status === 'done' ? 'done' : ''}">
+      <div class="day-line-main">
+        <span class="day-style">${escapeHtml(arr.style || '未填')}款</span>
+        <span class="day-qty" title="M L XL XXL">${qM}  ${qL}  ${qXL}  ${qXXL}</span>
+        <span class="day-total">共${total}</span>
+        <span class="status-tag ${arr.status === 'done' ? 'done' : 'pending'}">${arr.status === 'done' ? '已入库' : '待入库'}</span>
+        <span class="h-actions">
+          ${arr.status !== 'done' ? `<button class="link-btn success" onclick="importArrivalToInventory('${arr.id}')">入库</button>` : ''}
+          <button class="link-btn" onclick="toggleDayRowEdit('${arr.id}')">${isEdit ? '收起' : '改'}</button>
+          <button class="link-btn danger" onclick="deleteArrival('${arr.id}')">删</button>
+        </span>
+      </div>
   `;
-  return div;
+
+  if (isEdit) {
+    html += `
+      <div class="day-edit">
+        <div class="day-edit-row">
+          <input class="mini" type="text" placeholder="款号"
+            value="${escapeAttr(arr.style || '')}"
+            oninput="onArrivalStyleInput('${arr.id}', this.value)">
+          ${SIZES.map(s => {
+            const rawVal = (arr.qtyRaw[s] === '0' ? '' : (arr.qtyRaw[s] || ''));
+            return `<input class="mini" type="text" inputmode="numeric" placeholder="${s}"
+              value="${escapeAttr(rawVal)}"
+              onfocus="smartQtyFocus(this)"
+              onblur="smartQtyBlur(this); onArrivalQtyInput('${arr.id}','${s}', this.value)"
+              oninput="onArrivalQtyInput('${arr.id}','${s}', this.value)">`;
+          }).join('')}
+        </div>
+        <div class="day-edit-bottom">
+          <input class="mini" style="flex:1;text-align:left;" placeholder="备注/供应商"
+            value="${escapeAttr(arr.note || '')}"
+            oninput="onArrivalNoteInput('${arr.id}', this.value)">
+          <button class="sm success" onclick="toggleDayRowEdit('${arr.id}')">完成</button>
+        </div>
+      </div>
+    `;
+  }
+
+  html += `</div>`;
+  return html;
 }
 
-function qtyCalcHint(arr, size) {
-  const raw = arr.qtyRaw[size];
-  if (raw && String(raw).includes('+')) return `= ${arr.qty[size]}`;
-  return '';
-}
 function onArrivalStyleInput(id, val) {
   const arr = findArrival(id);
-  if (!arr || arr.status === 'done') return;
+  if (!arr) return;
   arr.style = val.trim();
   saveArrivals();
 }
 function onArrivalQtyInput(id, size, val) {
   const arr = findArrival(id);
-  if (!arr || arr.status === 'done') return;
-  arr.qtyRaw[size] = val;
-  arr.qty[size] = parseQtyExpr(val);
+  if (!arr) return;
+  const cleanVal = String(val || '').trim();
+  arr.qtyRaw[size] = (cleanVal === '0') ? '' : cleanVal;
+  arr.qty[size] = parseQtyExpr(cleanVal);
   saveArrivals();
-  const hint = document.getElementById(`calc_${id}_${size}`);
-  if (hint) hint.textContent = qtyCalcHint(arr, size);
 }
 function onArrivalNoteInput(id, val) {
   const arr = findArrival(id);
-  if (!arr || arr.status === 'done') return;
+  if (!arr) return;
   arr.note = val;
   saveArrivals();
 }
 function deleteArrival(id) {
   if (!confirm('确定删除这条来货记录吗？')) return;
   arrivals = arrivals.filter(x => x.id !== id);
+  if (expandedDayRowId === id) expandedDayRowId = null;
+  if (expandedStyleHistoryId === id) expandedStyleHistoryId = null;
   saveArrivals();
   renderArrivalPage();
 }
@@ -1099,10 +1233,15 @@ function importDateToInventory(date) {
   alert(`已入库 ${ok} 条${skip ? `，跳过 ${skip} 条（款号或数量为空）` : ''}`);
 }
 
-function onStyleSelectChange(val) { selectedStyle = val; renderByStyle(); }
+/* ---------- 按款号查 ---------- */
+function onStyleSelectChange(val) {
+  selectedStyle = val;
+  expandedStyleHistoryId = null;
+  renderByStyle();
+}
 function addArrivalForSelectedStyle() {
   if (!selectedStyle) { alert('请先选择款号'); return; }
-  arrivals.push(normalizeArrival({
+  const arr = normalizeArrival({
     id: 'arr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
     date: todayStr(),
     style: selectedStyle,
@@ -1111,7 +1250,20 @@ function addArrivalForSelectedStyle() {
     note: '',
     status: 'pending',
     createdAt: Date.now()
-  }));
+  });
+  arrivals.push(arr);
+  expandedStyleHistoryId = arr.id;
+  saveArrivals();
+  renderByStyle();
+}
+function toggleStyleHistoryEdit(id) {
+  expandedStyleHistoryId = expandedStyleHistoryId === id ? null : id;
+  renderByStyle();
+}
+function onHistoryDateChange(id, val) {
+  const arr = findArrival(id);
+  if (!arr) return;
+  arr.date = val || todayStr();
   saveArrivals();
   renderByStyle();
 }
@@ -1127,13 +1279,13 @@ function renderByStyle() {
     : `<option value="">暂无款号</option>`;
 
   const statsBox = document.getElementById('styleStats');
-  const tbody = document.getElementById('styleHistoryBody');
+  const listBox = document.getElementById('styleHistoryList');
   const title = document.getElementById('styleHistoryTitle');
 
   if (!selectedStyle) {
-    statsBox.innerHTML = `<div style="color:#94a3b8;font-size:13px;">暂无来货记录</div>`;
+    statsBox.innerHTML = `<div style="color:#94a3b8;font-size:12px;">暂无来货记录</div>`;
     title.textContent = '来货日期明细';
-    tbody.innerHTML = '';
+    listBox.innerHTML = '';
     return;
   }
 
@@ -1141,7 +1293,7 @@ function renderByStyle() {
     .filter(a => (a.style || '').trim() === selectedStyle)
     .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
 
-  title.textContent = `款号 ${selectedStyle} 来货日期明细`;
+  title.textContent = `款号 ${selectedStyle} 来货明细`;
 
   const sum = { M: 0, L: 0, XL: 0, XXL: 0 };
   list.forEach(a => SIZES.forEach(s => { sum[s] += Number(a.qty[s]) || 0; }));
@@ -1152,52 +1304,71 @@ function renderByStyle() {
   statsBox.innerHTML = `
     <div class="stat-grid">
       <div class="stat-box"><div class="k">来货次数</div><div class="v">${list.length} 次</div></div>
-      <div class="stat-box"><div class="k">累计来货总数</div><div class="v">${total} 件</div></div>
-      <div class="stat-box"><div class="k">各尺码累计</div><div class="v" style="font-size:13px;">M:${sum.M} / L:${sum.L} / XL:${sum.XL} / XXL:${sum.XXL}</div></div>
-      <div class="stat-box"><div class="k">时间范围</div><div class="v" style="font-size:13px;">${firstDate} ～ ${lastDate}</div></div>
+      <div class="stat-box"><div class="k">累计来货</div><div class="v">${total} 件</div></div>
+      <div class="stat-box"><div class="k">尺码累计</div><div class="v" style="font-size:12px;">M:${sum.M} L:${sum.L} XL:${sum.XL} XXL:${sum.XXL}</div></div>
+      <div class="stat-box"><div class="k">时间范围</div><div class="v" style="font-size:12px;">${firstDate} ～ ${lastDate}</div></div>
     </div>
   `;
 
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="8" style="color:#94a3b8;padding:16px;">该款暂无来货记录</td></tr>`;
+    listBox.innerHTML = `<div style="color:#94a3b8;padding:10px;text-align:center;font-size:12px;">该款暂无来货记录</div>`;
     return;
   }
 
-  tbody.innerHTML = '';
-  list.forEach(arr => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><input class="mini" type="date" value="${arr.date}" ${arr.status === 'done' ? 'disabled' : ''} onchange="onHistoryDateChange('${arr.id}', this.value)"></td>
-      ${SIZES.map(s => `
-        <td><input class="mini" type="text" inputmode="numeric" value="${escapeAttr(arr.qtyRaw[s] != null ? arr.qtyRaw[s] : (arr.qty[s] || ''))}"
-          ${arr.status === 'done' ? 'disabled' : ''}
-          oninput="onArrivalQtyInput('${arr.id}','${s}', this.value); updateStyleHistoryRow('${arr.id}')"></td>
-      `).join('')}
-      <td id="total_${arr.id}" style="font-weight:600;">${SIZES.reduce((sum, k) => sum + (Number(arr.qty[k]) || 0), 0)}</td>
-      <td>
-        <span class="status-tag ${arr.status === 'done' ? 'done' : 'pending'}">
-          ${arr.status === 'done' ? '已入库' : '待入库'}
-        </span>
-        ${arr.status !== 'done' ? `<br><button class="sm success" style="margin-top:4px;" onclick="importArrivalToInventory('${arr.id}')">入库</button>` : ''}
-      </td>
-      <td><button class="del-btn" onclick="deleteArrival('${arr.id}')">×</button></td>
+  listBox.innerHTML = list.map(arr => {
+    const itemTotal = SIZES.reduce((s, k) => s + (Number(arr.qty[k]) || 0), 0);
+    const isEdit = expandedStyleHistoryId === arr.id;
+    const dateText = formatDateCN(arr.date);
+    const qtyText = `M:${Number(arr.qty.M) || 0} L:${Number(arr.qty.L) || 0} XL:${Number(arr.qty.XL) || 0} XXL:${Number(arr.qty.XXL) || 0}`;
+
+    let html = `
+      <div class="history-line">
+        <div class="history-row-main">
+          <span class="h-date">${dateText}</span>
+          <span class="h-qty">${qtyText}</span>
+          <span class="h-total">共${itemTotal}件</span>
+          <span class="status-tag ${arr.status === 'done' ? 'done' : 'pending'}">
+            ${arr.status === 'done' ? '已入库' : '待入库'}
+          </span>
+          <span class="h-actions">
+            ${arr.status !== 'done' ? `<button class="link-btn success" onclick="importArrivalToInventory('${arr.id}')">入库</button>` : ''}
+            <button class="link-btn" onclick="toggleStyleHistoryEdit('${arr.id}')">${isEdit ? '收起' : '改'}</button>
+            <button class="link-btn danger" onclick="deleteArrival('${arr.id}')">删</button>
+          </span>
+        </div>
     `;
-    tbody.appendChild(tr);
-  });
+
+    if (isEdit) {
+      html += `
+        <div class="history-edit">
+          <div class="history-edit-row">
+            <input class="mini" type="date" value="${arr.date}" onchange="onHistoryDateChange('${arr.id}', this.value)">
+            ${SIZES.map(s => {
+              const rawVal = (arr.qtyRaw[s] === '0' ? '' : (arr.qtyRaw[s] || ''));
+              return `
+              <input class="mini" type="text" inputmode="numeric" placeholder="${s}"
+                value="${escapeAttr(rawVal)}"
+                onfocus="smartQtyFocus(this)"
+                onblur="smartQtyBlur(this); onArrivalQtyInput('${arr.id}','${s}', this.value)"
+                oninput="onArrivalQtyInput('${arr.id}','${s}', this.value)">
+              `;
+            }).join('')}
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <input class="mini" style="flex:1;text-align:left;" placeholder="备注"
+              value="${escapeAttr(arr.note)}"
+              oninput="onArrivalNoteInput('${arr.id}', this.value)">
+            <button class="sm success" onclick="toggleStyleHistoryEdit('${arr.id}')">完成</button>
+          </div>
+        </div>
+      `;
+    }
+
+    html += `</div>`;
+    return html;
+  }).join('');
 }
 
-function onHistoryDateChange(id, val) {
-  const arr = findArrival(id);
-  if (!arr || arr.status === 'done') return;
-  arr.date = val || todayStr();
-  saveArrivals();
-  renderByStyle();
-}
-function updateStyleHistoryRow(id) {
-  const arr = findArrival(id);
-  const td = document.getElementById(`total_${id}`);
-  if (arr && td) td.textContent = SIZES.reduce((sum, k) => sum + (Number(arr.qty[k]) || 0), 0);
-}
 function importStyleToInventory(style) {
   if (!style) { alert('请先选择款号'); return; }
   const list = arrivals.filter(a => (a.style || '').trim() === style && a.status !== 'done');
@@ -1328,19 +1499,26 @@ async function generateTableImage() {
       const flag = computeQtyFlag(item, i);
 
       if (val === 0) {
-        ctx.fillStyle = '#dc2626';
-        ctx.font = 'bold 15px sans-serif';
-        ctx.fillText('×', cx, flag.cls === 'arrow' ? midY - 8 : midY);
-
         if (flag.cls === 'arrow') {
+          ctx.fillStyle = '#dc2626';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText('×', cx, midY - 9);
           ctx.fillStyle = '#d97706';
-          ctx.font = 'bold 11px sans-serif';
+          ctx.font = 'bold 12px sans-serif';
           ctx.fillText(flag.text.replace('×', ''), cx, midY + 10);
+        } else if (flag.cls === 'off') {
+          ctx.fillStyle = '#6b7280';
+          ctx.font = 'bold 14px sans-serif';
+          ctx.fillText('×停', cx, midY);
+        } else {
+          ctx.fillStyle = '#dc2626';
+          ctx.font = 'bold 17px sans-serif';
+          ctx.fillText('×', cx, midY);
         }
       } else if (val >= HIGH_QTY) {
         ctx.fillStyle = '#16a34a';
-        ctx.font = 'bold 14px sans-serif';
-        ctx.fillText('✔' + val, cx, midY);
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('✔', cx, midY);
       } else {
         ctx.fillStyle = '#1e293b';
         ctx.font = 'bold 16px sans-serif';
@@ -1399,7 +1577,7 @@ function addScanRow(init = {}) {
 function renderScanRows() {
   const box = document.getElementById('scanRows');
   if (!scanRowsData.length) {
-    box.innerHTML = `<div style="color:#94a3b8;font-size:13px;text-align:center;margin:10px 0;">暂无行，可点“尝试识别”或“手动加一行”</div>`;
+    box.innerHTML = `<div style="color:#94a3b8;font-size:12px;text-align:center;margin:8px 0;">暂无行，可点“尝试识别”或“手动加一行”</div>`;
     return;
   }
   box.innerHTML = scanRowsData.map((r, idx) => `
@@ -1407,10 +1585,12 @@ function renderScanRows() {
       <div class="scan-row-grid">
         <input type="text" placeholder="款号" value="${escapeAttr(r.style)}" oninput="scanRowsData[${idx}].style = this.value">
         ${SIZES.map(s => `
-          <input type="text" inputmode="numeric" placeholder="${s}" value="${escapeAttr(r[s])}" oninput="scanRowsData[${idx}]['${s}'] = this.value">
+          <input type="text" inputmode="numeric" placeholder="${s}" value="${escapeAttr(r[s])}"
+            onfocus="smartQtyFocus(this)"
+            oninput="scanRowsData[${idx}]['${s}'] = this.value">
         `).join('')}
       </div>
-      <div style="text-align:right;margin-top:6px;">
+      <div style="text-align:right;margin-top:5px;">
         <button class="sm danger" onclick="removeScanRow(${idx})">删除行</button>
       </div>
     </div>
@@ -1518,7 +1698,7 @@ function commitScanRows() {
 /* ---------- 备份 ---------- */
 function exportBackup() {
   const data = {
-    version: 4,
+    version: 6,
     exportedAt: Date.now(),
     inventory: items,
     arrivals: arrivals
