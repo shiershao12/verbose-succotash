@@ -3,331 +3,772 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>电商款号尺码记录</title>
+<title>小黑猫款号尺码手账</title>
 <style>
+  :root {
+    --bg: #F6F4EF;
+    --bg-mist: #EEF3EF;
+    --surface: #FFFDF9;
+    --surface-soft: #F8F6F0;
+    --surface-muted: #F3F0E8;
+    --line: #E8E3D8;
+    --line-soft: #F0ECE3;
+    --text: #2D342F;
+    --text-sub: #6E7770;
+    --text-muted: #9AA29B;
+    --primary: #4C7561;
+    --primary-deep: #3A5A4A;
+    --primary-soft: #EAF2ED;
+    --warm: #BF8250;
+    --warm-soft: #FBF3E7;
+    --danger: #B65B53;
+    --danger-soft: #FBECEB;
+    --blue: #456B8A;
+    --blue-soft: #EBF2F7;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-card: 0 4px 24px rgba(45, 52, 47, 0.045);
+    --shadow-soft: 0 2px 10px rgba(45, 52, 47, 0.035);
+  }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  input, select, textarea { min-width: 0; }
+  input, select, textarea { min-width: 0; font-family: inherit; }
+
   body {
     margin: 0;
-    padding: 10px 10px 76px;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(180deg, #f0f4f8 0%, #f8fafc 100%);
-    color: #1e293b;
+    padding: 20px 18px 88px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(234, 242, 237, 0.85) 0%, rgba(246, 244, 239, 0) 45%),
+      radial-gradient(circle at 88% 18%, rgba(251, 243, 231, 0.75) 0%, rgba(246, 244, 239, 0) 42%),
+      linear-gradient(170deg, #F7F5F0 0%, #F2F6F3 52%, #F6F2EB 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
   }
-  .app { max-width: 1040px; margin: 0 auto; }
-  h1 { font-size: 18px; margin: 2px 0 10px; text-align: center; font-weight: 700; color: #0f172a; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+
+  .app { max-width: 1080px; margin: 0 auto; }
+
+  /* 品牌头部 + 小猫头像 */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 4px 0 16px;
+  }
+  .cat-frame {
+    width: 86px;
+    height: 70px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #FBF7EE;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-soft);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cat-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 48%;
+    transform: scale(1.22);
+    display: block;
+  }
+  .cat-frame .cat-fallback {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.3;
+    padding: 4px;
+  }
+
+  .header-text { text-align: left; }
+  .page-header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .page-header .subtitle {
+    margin-top: 4px;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+
   button, .file-btn {
-    border: none; border-radius: 9px; padding: 8px 12px;
-    font-size: 13px; font-weight: 500; cursor: pointer;
-    background: #2563eb; color: #fff;
-    box-shadow: 0 1px 2px rgba(37,99,235,.22);
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    background: var(--primary);
+    color: #F9FBF9;
+    box-shadow: 0 2px 8px rgba(76, 117, 97, 0.16);
+    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
-  button:active { opacity: .8; }
+  button:hover { background: var(--primary-deep); }
+  button:active { transform: scale(0.98); opacity: 0.9; }
+
   button.secondary, .file-btn.secondary {
-    background: #fff; color: #334155; border: 1px solid #e2e8f0; box-shadow: none;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-soft);
   }
-  button.success { background: #16a34a; }
-  button.danger { background: #fff; color: #dc2626; border: 1px solid #fecaca; box-shadow: none; }
-  button.sm { padding: 5px 8px; font-size: 12px; border-radius: 7px; }
+  button.secondary:hover, .file-btn.secondary:hover {
+    background: var(--surface-soft);
+    border-color: #DCD6CA;
+  }
+
+  button.success { background: #5A856E; }
+  button.success:hover { background: var(--primary-deep); }
+
+  button.danger {
+    background: var(--surface);
+    color: var(--danger);
+    border: 1px solid #EBD3D0;
+    box-shadow: none;
+  }
+  button.danger:hover { background: var(--danger-soft); }
+
+  button.sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+
+  .table-wrap, .panel {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+  }
 
   .table-wrap {
-    background: #fff; border-radius: 14px; overflow-x: auto;
-    box-shadow: 0 4px 16px rgba(15,23,42,.06);
-    -webkit-overflow-scrolling: touch; border: 1px solid #eef2f7;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  table { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: fixed; }
-  th, td { border-bottom: 1px solid #eef2f7; text-align: center; padding: 5px 2px; vertical-align: middle; }
+
+  table { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; }
+  th, td {
+    border-bottom: 1px solid var(--line-soft);
+    text-align: center;
+    padding: 9px 4px;
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(234, 242, 237, 0.22); }
+
   th {
-    background: #f8fafc; font-size: 12px; font-weight: 600; color: #475569;
-    padding: 8px 2px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 2;
+    background: var(--surface-soft);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-sub);
+    letter-spacing: 0.04em;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 2;
   }
-  .th-sub { font-weight: 400; color: #94a3b8; font-size: 10px; }
-  td { height: 64px; }
-  .col-style { width: 86px; }
-  .col-img { width: 86px; }
-  .col-size { width: 60px; }
-  .col-days { width: 108px; }
-  .col-op { width: 48px; }
-  th[colspan="4"] { width: 260px; }
+  .th-sub { font-weight: 400; color: var(--text-muted); font-size: 10px; letter-spacing: 0; }
+
+  td { height: 74px; }
+  .col-style { width: 92px; }
+  .col-img { width: 88px; }
+  .col-size { width: 62px; }
+  .col-days { width: 110px; }
+  .col-op { width: 46px; }
+  th[colspan="4"] { width: 268px; }
 
   input.style-input {
-    width: 100%; border: none; background: transparent; text-align: center;
-    font-size: 15px; font-weight: 600; outline: none; padding: 5px 2px; color: #0f172a;
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    outline: none;
+    padding: 6px 2px;
+    color: var(--text);
   }
-  input.style-input::placeholder { color: #cbd5e1; font-weight: 400; }
+  input.style-input::placeholder { color: #C7CEC8; font-weight: 400; }
 
-  .qty-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  input.qty-input {
-    width: 100%; max-width: 46px; border: 1px solid transparent; background: #f1f5f9;
-    border-radius: 7px; text-align: center; font-size: 14px; font-weight: 600;
-    outline: none; padding: 5px 0; color: #1e293b;
+  .qty-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
   }
-  input.qty-input:focus { border-color: #2563eb; background: #fff; }
+  input.qty-input {
+    width: 100%;
+    max-width: 48px;
+    border: 1px solid transparent;
+    background: var(--surface-soft);
+    border-radius: 9px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    padding: 7px 0;
+    color: var(--text);
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  input.qty-input:focus {
+    border-color: var(--primary);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(76, 117, 97, 0.10);
+  }
   input.qty-input.high-display {
-    background: #f0fdf4;
+    background: var(--primary-soft);
     color: transparent;
+    border-color: transparent;
   }
   input.qty-input.high-display::placeholder {
-    color: #16a34a;
-    font-size: 18px;
-    font-weight: 800;
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 700;
   }
 
   .qty-flag {
-    font-size: 10px; font-weight: 700; line-height: 1.15; min-height: 13px;
-    display: inline-block; padding: 1px 4px; border-radius: 4px;
-    white-space: nowrap; cursor: pointer; user-select: none;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.15;
+    min-height: 14px;
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 5px;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, color 0.15s;
   }
-  .qty-flag.out { color: #dc2626; background: #fef2f2; }
-  .qty-flag.high { color: #16a34a; background: #f0fdf4; }
-  .qty-flag.arrow { color: #d97706; background: #fffbeb; border: 1px dashed #f59e0b; }
-  .qty-flag.off { color: #6b7280; background: #f3f4f6; }
+  .qty-flag.out { color: var(--danger); background: var(--danger-soft); }
+  .qty-flag.high { color: var(--primary); background: var(--primary-soft); }
+  .qty-flag.arrow { color: var(--warm); background: var(--warm-soft); border: 1px dashed #DFBC97; }
+  .qty-flag.off { color: var(--text-sub); background: var(--surface-muted); }
 
   .img-box {
-    width: 48px; height: 48px; margin: 0 auto; border: 1.5px dashed #cbd5e1;
-    border-radius: 9px; display: flex; align-items: center; justify-content: center;
-    color: #94a3b8; font-size: 10px; cursor: pointer; overflow: hidden; background: #f8fafc;
+    width: 50px;
+    height: 50px;
+    margin: 0 auto;
+    border: 1.5px dashed #D6D1C6;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    background: var(--surface-soft);
+    transition: border-color 0.15s, background 0.15s;
   }
+  .img-box:hover { border-color: var(--primary); background: var(--primary-soft); }
   .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .days-badge {
-    display: inline-block; padding: 3px 7px; border-radius: 999px;
-    font-size: 11px; font-weight: 600; background: #eff6ff; color: #2563eb; white-space: nowrap;
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: var(--blue-soft);
+    color: var(--blue);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
   }
-  .days-badge.warn { background: #fef2f2; color: #dc2626; }
+  .days-badge.warn { background: var(--danger-soft); color: var(--danger); }
 
   .del-btn {
-    background: transparent; color: #cbd5e1; font-size: 20px;
-    padding: 3px 5px; line-height: 1; border: none; cursor: pointer;
+    background: transparent;
+    color: #C2C8C2;
+    font-size: 20px;
+    padding: 4px 6px;
+    line-height: 1;
+    border: none;
+    cursor: pointer;
+    box-shadow: none;
   }
+  .del-btn:hover { color: var(--danger); background: var(--danger-soft); border-radius: 6px; }
 
-  .tips { margin-top: 8px; font-size: 11px; color: #94a3b8; line-height: 1.6; padding: 0 2px; }
-  .tips strong { color: #64748b; }
+  .tips {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    padding: 0 4px;
+    letter-spacing: 0.01em;
+  }
+  .tips strong { color: var(--text-sub); font-weight: 600; }
 
   .sub-tabs {
-    display: flex; gap: 6px; margin-bottom: 9px;
-    background: #e2e8f0; padding: 3px; border-radius: 10px;
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    background: #E9E5DC;
+    padding: 4px;
+    border-radius: 13px;
+    max-width: 420px;
   }
   .sub-tab {
-    flex: 1; text-align: center; padding: 7px 4px; border-radius: 8px;
-    font-size: 12px; font-weight: 600; color: #64748b; cursor: pointer;
+    flex: 1;
+    text-align: center;
+    padding: 9px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .sub-tab.active { background: #fff; color: #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .sub-tab.active {
+    background: var(--surface);
+    color: var(--primary-deep);
+    font-weight: 600;
+    box-shadow: 0 1px 5px rgba(45, 52, 47, 0.08);
+  }
 
   .panel {
-    background: #fff; border-radius: 12px; padding: 10px;
-    border: 1px solid #eef2f7; box-shadow: 0 2px 8px rgba(15,23,42,.04);
-    margin-bottom: 9px;
+    padding: 16px;
+    margin-bottom: 16px;
   }
   .panel-title {
-    font-weight: 700; font-size: 14px; color: #0f172a;
-    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.02em;
   }
-  .date-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-  .date-bar input[type="date"] {
-    border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px; font-size: 13px; outline: none;
-  }
-  .summary-line {
-    font-size: 12px; color: #475569; background: #f8fafc; border-radius: 7px;
-    padding: 6px 8px; margin-bottom: 8px; line-height: 1.5;
-  }
-  .summary-line strong { color: #0f172a; }
 
-  /* 紧凑当天记录：一行文字 */
-  .day-row {
-    border: 1px solid #e8eef6;
-    border-radius: 8px;
-    padding: 6px 8px;
-    margin-bottom: 5px;
-    background: #fff;
+  .date-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .date-bar label { font-size: 12px; color: var(--text-sub); font-weight: 500; }
+  .date-bar input[type="date"] {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 10px;
     font-size: 13px;
+    outline: none;
+    background: var(--surface-soft);
+    color: var(--text);
   }
-  .day-row.done {
-    background: #f8fafc;
-    border-color: #eef2f7;
+
+  .summary-line {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    background: var(--surface-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    line-height: 1.65;
   }
+  .summary-line strong { color: var(--text); font-weight: 600; }
+
+  /* 空状态小猫 */
+  .empty-cat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: center;
+  }
+  .empty-cat .mini-cat {
+    width: 58px;
+    height: 46px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+    background: #FBF7EE;
+    opacity: 0.88;
+  }
+  .empty-cat .mini-cat img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 48%;
+    transform: scale(1.22);
+    display: block;
+  }
+
+  .day-row {
+    border: 1px solid var(--line-soft);
+    border-radius: 11px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    background: var(--surface);
+    font-size: 13px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .day-row:hover { border-color: #DCD6CA; }
+  .day-row.done { background: var(--surface-soft); }
+
   .day-line-main {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
-    line-height: 1.45;
+    gap: 8px;
+    line-height: 1.5;
   }
   .day-style {
-    font-weight: 700;
-    color: #0f172a;
+    font-weight: 600;
+    color: var(--text);
     font-size: 13px;
+    letter-spacing: 0.02em;
   }
   .day-qty {
-    font-weight: 700;
-    color: #1d4ed8;
-    background: #eff6ff;
-    padding: 1px 6px;
-    border-radius: 4px;
+    font-weight: 600;
+    color: var(--primary-deep);
+    background: var(--primary-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
     font-variant-numeric: tabular-nums;
     white-space: pre;
-    font-size: 13px;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
   }
-  .day-total {
-    color: #64748b;
-    font-size: 12px;
-  }
+  .day-total { color: var(--text-sub); font-size: 12px; }
 
   .day-edit {
-    margin-top: 6px;
-    padding: 6px;
-    background: #f8fafc;
-    border-radius: 7px;
-    border: 1px solid #e2e8f0;
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--surface-soft);
+    border-radius: 10px;
+    border: 1px solid var(--line-soft);
   }
   .day-edit-row {
     display: grid;
     grid-template-columns: 1.2fr repeat(4, 1fr);
-    gap: 4px;
-    margin-bottom: 5px;
+    gap: 6px;
+    margin-bottom: 8px;
   }
-  .day-edit-bottom {
-    display: flex;
-    gap: 5px;
-    align-items: center;
-  }
+  .day-edit-bottom { display: flex; gap: 6px; align-items: center; }
+
   input.mini {
-    border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 3px;
-    font-size: 12px; outline: none; text-align: center; width: 100%; background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 12.5px;
+    outline: none;
+    text-align: center;
+    width: 100%;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+  input.mini:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(76, 117, 97, 0.10);
   }
 
   .date-group {
-    border: 1px solid #eef2f7; border-radius: 10px; margin-bottom: 6px; overflow: hidden;
+    border: 1px solid var(--line-soft);
+    border-radius: 11px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    background: var(--surface-soft);
+    transition: border-color 0.15s;
   }
+  .date-group:hover { border-color: #DCD6CA; }
   .date-group-head {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 10px; background: #f8fafc; cursor: pointer; font-weight: 600; font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 13px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--text);
   }
-  .date-group-head .meta { font-size: 11px; color: #64748b; font-weight: 400; }
+  .date-group-head .meta { font-size: 11.5px; color: var(--text-muted); font-weight: 400; }
 
-  .style-select-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .style-select-row { display: flex; gap: 9px; margin-bottom: 12px; flex-wrap: wrap; }
   .style-select-row select {
-    flex: 1; min-width: 130px; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 7px; font-size: 14px; outline: none; background: #fff; font-weight: 600;
+    flex: 1;
+    min-width: 140px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 14px;
+    outline: none;
+    background: var(--surface-soft);
+    color: var(--text);
+    font-weight: 600;
   }
-  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
-  .stat-box { background: #f8fafc; border-radius: 8px; padding: 7px 8px; }
-  .stat-box .k { font-size: 11px; color: #64748b; }
-  .stat-box .v { font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 2px; line-height: 1.35; }
 
-  /* 按款号历史文字行 */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-bottom: 4px;
+  }
+  .stat-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  .stat-box .k { font-size: 11px; color: var(--text-muted); letter-spacing: 0.03em; }
+  .stat-box .v {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 3px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
   .history-list { display: flex; flex-direction: column; }
   .history-line {
-    padding: 7px 1px;
-    border-bottom: 1px solid #eef2f7;
+    padding: 9px 2px;
+    border-bottom: 1px solid var(--line-soft);
     font-size: 13px;
-    color: #334155;
-    line-height: 1.45;
+    color: var(--text);
+    line-height: 1.5;
   }
   .history-line:last-child { border-bottom: none; }
   .history-row-main {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
   }
-  .h-date { font-weight: 700; color: #0f172a; font-size: 13px; }
-  .h-qty { color: #475569; font-size: 12px; }
-  .h-total { font-weight: 700; color: #2563eb; font-size: 12px; }
-  .h-actions { display: inline-flex; gap: 4px; margin-left: auto; align-items: center; }
+  .h-date { font-weight: 600; color: var(--text); font-size: 13px; }
+  .h-qty { color: var(--text-sub); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .h-total { font-weight: 600; color: var(--primary-deep); font-size: 12px; }
+  .h-actions { display: inline-flex; gap: 5px; margin-left: auto; align-items: center; }
+
   .link-btn {
-    background: transparent; border: none; padding: 2px 3px;
-    font-size: 12px; color: #2563eb; box-shadow: none; cursor: pointer; font-weight: 600;
+    background: transparent;
+    border: none;
+    padding: 3px 5px;
+    font-size: 12px;
+    color: var(--primary);
+    box-shadow: none;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 6px;
   }
-  .link-btn.danger { color: #dc2626; }
-  .link-btn.success { color: #16a34a; }
+  .link-btn:hover { background: var(--primary-soft); }
+  .link-btn.danger { color: var(--danger); }
+  .link-btn.danger:hover { background: var(--danger-soft); }
+  .link-btn.success { color: #48725C; }
+  .link-btn.success:hover { background: var(--primary-soft); }
+
   .history-edit {
-    margin-top: 6px; padding: 6px; background: #f8fafc; border-radius: 7px;
-    border: 1px solid #e2e8f0;
+    margin-top: 8px;
+    padding: 9px;
+    background: var(--surface-soft);
+    border-radius: 10px;
+    border: 1px solid var(--line-soft);
   }
   .history-edit-row {
-    display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); gap: 4px; margin-bottom: 5px;
+    display: grid;
+    grid-template-columns: 1.2fr repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 7px;
   }
 
-  .status-tag { font-size: 10px; padding: 1px 5px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
-  .status-tag.pending { background: #fff7ed; color: #c2410c; }
-  .status-tag.done { background: #f0fdf4; color: #15803d; }
+  .status-tag {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .status-tag.pending { background: var(--warm-soft); color: var(--warm); }
+  .status-tag.done { background: var(--primary-soft); color: var(--primary-deep); }
 
   .bottom-nav {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-    background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
-    border-top: 1px solid #e2e8f0; display: flex; max-width: 1040px; margin: 0 auto;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(255, 253, 249, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    display: flex;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 4px 0 env(safe-area-inset-bottom, 0);
   }
   .nav-item {
-    flex: 1; text-align: center; padding: 8px 3px 7px;
-    font-size: 11px; color: #64748b; cursor: pointer; font-weight: 600;
+    flex: 1;
+    text-align: center;
+    padding: 9px 4px 8px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 500;
+    transition: color 0.15s;
+    letter-spacing: 0.02em;
   }
-  .nav-item.active { color: #2563eb; }
-  .nav-item .ico { display: block; font-size: 17px; line-height: 1.2; }
+  .nav-item.active { color: var(--primary-deep); font-weight: 600; }
+  .nav-item .ico { display: block; font-size: 18px; line-height: 1.25; margin-bottom: 2px; }
 
   .modal {
-    position: fixed; inset: 0; background: rgba(15,23,42,.55);
-    display: flex; align-items: center; justify-content: center;
-    padding: 12px; z-index: 99; backdrop-filter: blur(2px);
+    position: fixed;
+    inset: 0;
+    background: rgba(39, 46, 41, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 99;
+    backdrop-filter: blur(4px);
   }
   .modal.hidden { display: none; }
   .modal-content {
-    background: #fff; border-radius: 14px; padding: 12px;
-    max-width: 96vw; max-height: 92vh; overflow: auto;
-    box-shadow: 0 10px 40px rgba(0,0,0,.2); width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    max-width: 96vw;
+    max-height: 92vh;
+    overflow: auto;
+    box-shadow: 0 18px 50px rgba(30, 36, 32, 0.16);
+    width: 560px;
   }
-  .modal-content p { margin: 0 0 9px; font-size: 13px; color: #475569; }
+  .modal-content p { margin: 0 0 12px; font-size: 13.5px; color: var(--text-sub); line-height: 1.6; }
   #exportPreview {
-    max-width: 100%; max-height: 58vh; display: block;
-    margin: 0 auto 10px; border: 1px solid #eef2f7; border-radius: 8px;
+    max-width: 100%;
+    max-height: 58vh;
+    display: block;
+    margin: 0 auto 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
   }
-  .modal-actions { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+  .modal-actions { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
   .modal-actions a {
-    text-decoration: none; background: #2563eb; color: #fff;
-    border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 500;
+    text-decoration: none;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
   }
+
   .scan-photo-wrap {
-    margin-bottom: 8px; text-align: center; background: #f8fafc;
-    border-radius: 9px; padding: 7px; border: 1px dashed #cbd5e1;
+    margin-bottom: 12px;
+    text-align: center;
+    background: var(--surface-soft);
+    border-radius: 11px;
+    padding: 10px;
+    border: 1px dashed #D6D1C6;
   }
-  .scan-photo-wrap img { max-width: 100%; max-height: 230px; border-radius: 8px; display: block; margin: 0 auto; }
-  .scan-row { border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px; margin-bottom: 7px; }
-  .scan-row-grid { display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); gap: 4px; }
+  .scan-photo-wrap img { max-width: 100%; max-height: 230px; border-radius: 9px; display: block; margin: 0 auto; }
+  .scan-row {
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 9px;
+    margin-bottom: 9px;
+    background: var(--surface-soft);
+  }
+  .scan-row-grid { display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); gap: 5px; }
   .scan-row-grid input {
-    width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;
-    padding: 5px 2px; text-align: center; font-size: 13px; outline: none;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6px 3px;
+    text-align: center;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
   }
 
   .backup-box {
-    background: #f8fafc; border-radius: 9px; padding: 9px;
-    border: 1px dashed #cbd5e1; margin-bottom: 8px;
+    background: var(--surface-soft);
+    border-radius: 11px;
+    padding: 12px;
+    border: 1px dashed #D6D1C6;
+    margin-bottom: 10px;
   }
   .backup-box label {
-    display: block; font-size: 12px; color: #475569; margin-bottom: 5px; font-weight: 600;
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+    font-weight: 600;
   }
   .backup-textarea {
-    width: 100%; height: 100px; border: 1px solid #e2e8f0; border-radius: 7px;
-    padding: 7px; font-size: 12px; outline: none; resize: vertical;
-    font-family: monospace; background: #fff;
+    width: 100%;
+    height: 105px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px;
+    font-size: 12px;
+    outline: none;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #fff;
+    color: var(--text);
   }
   .radio-row {
-    display: flex; gap: 12px; margin: 7px 0 10px; font-size: 12px; color: #334155;
+    display: flex;
+    gap: 16px;
+    margin: 10px 0 14px;
+    font-size: 12.5px;
+    color: var(--text-sub);
     flex-wrap: wrap;
   }
-  .radio-row label { display: flex; align-items: center; gap: 4px; }
+  .radio-row label { display: flex; align-items: center; gap: 5px; }
 
-  /* 手机版进一步压缩尺寸 */
-  @media (max-width: 640px) {
-    body { padding: 5px 5px 72px; }
-    h1 { font-size: 15px; margin: 1px 0 6px; }
-    .toolbar { gap: 4px; margin-bottom: 6px; }
-    button, .file-btn { padding: 6px 8px; font-size: 11px; border-radius: 7px; }
-    button.sm { padding: 4px 7px; font-size: 11px; }
+  @media (max-width: 680px) {
+    body { padding: 10px 8px 80px; }
+    .page-header { gap: 10px; padding: 2px 0 11px; }
+    .cat-frame { width: 64px; height: 52px; border-radius: 15px; }
+    .page-header h1 { font-size: 16.5px; }
+    .page-header .subtitle { font-size: 9px; letter-spacing: 0.13em; }
 
-    .table-wrap { border-radius: 9px; }
+    .toolbar { gap: 6px; margin-bottom: 10px; }
+    button, .file-btn { padding: 8px 11px; font-size: 12px; border-radius: 9px; }
+    button.sm { padding: 6px 9px; font-size: 11.5px; }
+
+    .table-wrap { border-radius: 14px; }
     table { min-width: 0; width: 100%; table-layout: fixed; }
-    th, td { padding: 3px 1px; }
-    th { font-size: 10px; padding: 5px 1px; }
-    .th-sub { font-size: 8px; }
-    td { height: 56px; }
+    th, td { padding: 5px 1px; }
+    th { font-size: 11px; padding: 8px 1px; }
+    .th-sub { font-size: 9px; }
+    td { height: 62px; }
 
     .col-style { width: 14%; }
     .col-img { width: 11%; }
@@ -336,44 +777,49 @@
     .col-days { width: 17%; }
     .col-op { width: 8%; }
 
-    input.style-input { font-size: 13px; padding: 3px 0; }
-    input.qty-input { max-width: 36px; font-size: 13px; padding: 4px 0; border-radius: 6px; }
-    input.qty-input.high-display::placeholder { font-size: 16px; }
-    .qty-flag { font-size: 9px; padding: 1px 2px; }
-    .img-box { width: 32px; height: 32px; border-radius: 6px; font-size: 8px; }
-    .days-badge { font-size: 9px; padding: 2px 4px; }
-    .del-btn { font-size: 17px; padding: 2px; }
+    input.style-input { font-size: 13px; padding: 4px 0; }
+    .qty-cell { gap: 2px; }
+    input.qty-input { max-width: 36px; font-size: 13px; padding: 5px 0; border-radius: 7px; }
+    input.qty-input.high-display::placeholder { font-size: 15px; }
+    .qty-flag { font-size: 9px; padding: 1px 3px; border-radius: 4px; }
+    .img-box { width: 32px; height: 32px; border-radius: 7px; font-size: 8px; }
+    .days-badge { font-size: 10px; padding: 2px 5px; }
+    .del-btn { font-size: 18px; padding: 2px; }
 
-    .tips { font-size: 10px; line-height: 1.45; }
-    .sub-tab { font-size: 11px; padding: 6px 3px; }
-    .panel { padding: 8px; border-radius: 10px; margin-bottom: 7px; }
-    .panel-title { font-size: 13px; margin-bottom: 6px; }
-    .summary-line { font-size: 11px; padding: 5px 7px; margin-bottom: 6px; }
-    .day-row { padding: 5px 7px; margin-bottom: 4px; font-size: 12px; }
-    .day-style { font-size: 12px; }
-    .day-qty { font-size: 12px; padding: 1px 5px; }
+    .tips { font-size: 10.5px; line-height: 1.65; margin-top: 10px; }
+    .sub-tabs { max-width: none; margin-bottom: 12px; }
+    .sub-tab { font-size: 12px; padding: 8px 6px; }
+    .panel { padding: 12px; border-radius: 14px; margin-bottom: 12px; }
+    .panel-title { font-size: 13px; margin-bottom: 10px; }
+
+    .summary-line { font-size: 11.5px; padding: 8px 10px; margin-bottom: 10px; }
+    .day-row { padding: 8px 10px; margin-bottom: 6px; }
+    .day-line-main { gap: 6px; }
+    .day-style { font-size: 12.5px; }
+    .day-qty { font-size: 12px; padding: 2px 6px; }
     .day-total { font-size: 11px; }
-    .day-edit { padding: 5px; margin-top: 5px; }
-    .day-edit-row { gap: 3px; }
-    .day-edit-row input { font-size: 11px; padding: 4px 2px; }
+    .status-tag { font-size: 10px; padding: 1.5px 6px; }
+    .link-btn { font-size: 11.5px; padding: 2px 4px; }
 
-    .stat-grid { gap: 5px; }
-    .stat-box { padding: 6px 7px; }
-    .stat-box .k { font-size: 10px; }
-    .stat-box .v { font-size: 12px; }
-    .history-line { font-size: 12px; padding: 6px 1px; }
+    .day-edit-row, .history-edit-row { gap: 4px; }
+    input.mini { font-size: 11.5px; padding: 5px 2px; }
+
+    .stat-grid { gap: 7px; }
+    .stat-box { padding: 8px 10px; }
+    .stat-box .k { font-size: 10.5px; }
+    .stat-box .v { font-size: 13px; }
+
+    .history-line { font-size: 12px; padding: 8px 1px; }
     .h-date { font-size: 12px; }
-    .h-qty { font-size: 11px; }
-    .h-total { font-size: 11px; }
-    .link-btn { font-size: 11px; padding: 2px; }
-    .history-edit { padding: 5px; margin-top: 5px; }
-    .history-edit-row { gap: 3px; }
-    .history-edit-row input { font-size: 11px; padding: 4px 1px; }
-    .nav-item { font-size: 10px; padding: 7px 2px 6px; }
-    .nav-item .ico { font-size: 16px; }
+    .h-qty, .h-total { font-size: 11px; }
+
+    .nav-item { font-size: 11px; padding: 8px 2px 7px; }
+    .nav-item .ico { font-size: 17px; }
   }
 
   @media (max-width: 360px) {
+    .cat-frame { width: 56px; height: 46px; border-radius: 13px; }
+    .page-header h1 { font-size: 15px; }
     .col-style { width: 13%; }
     .col-img { width: 10%; }
     th[colspan="4"] { width: 52%; }
@@ -388,13 +834,22 @@
 <div class="app">
   <!-- 库存页 -->
   <div id="page-inventory">
-    <h1>电商款号尺码记录</h1>
+    <div class="page-header">
+      <div class="cat-frame">
+        <img id="catMain" src="cat.png" alt="泡水小黑猫">
+      </div>
+      <div class="header-text">
+        <h1>小黑猫款号尺码手账</h1>
+        <div class="subtitle">Spz · Inventory Atelier</div>
+      </div>
+    </div>
+
     <div class="toolbar">
       <button onclick="addRow()">＋ 新增款号</button>
       <button onclick="generateTableImage()">生成表格图片</button>
-      <button class="secondary" onclick="openScanModal('inventory')">📷 扫描纸单</button>
+      <button class="secondary" onclick="openScanModal('inventory')">扫描纸单</button>
       <button class="secondary" onclick="exportBackup()">导出备份</button>
-      <button class="secondary" onclick="openBackupModal()">📥 导入备份</button>
+      <button class="secondary" onclick="openBackupModal()">导入备份</button>
       <button class="danger" onclick="clearAll()">清空库存</button>
     </div>
 
@@ -420,33 +875,42 @@
     </div>
 
     <div class="tips">
-      <strong>符号：</strong>数量 0 显示红色 <span style="color:#dc2626">×</span>，点一下可标记“不做了”显示 <span style="color:#d97706">×→/×←</span>；
-      数量 <strong>≥50 直接显示绿色 ✔</strong>（点输入框才显示数字可修改）。
+      <strong>符号说明：</strong>数量为 0 显示 <span style="color:#B65B53">×</span>；点一下 × 可标记“不做了”并参考邻码显示 <span style="color:#BF8250">×→ / ×←</span>；数量 ≥ 50 直接显示绿色 <span style="color:#4C7561">✔</span>（点输入框才显示数字可修改）。
     </div>
   </div>
 
   <!-- 来货登记页 -->
   <div id="page-arrival" style="display:none;">
-    <h1>来货登记</h1>
+    <div class="page-header">
+      <div class="cat-frame">
+        <img id="catArrival" src="cat.png" alt="泡水小黑猫">
+      </div>
+      <div class="header-text">
+        <h1>小黑猫来货手账</h1>
+        <div class="subtitle">Arrivals · Journal</div>
+      </div>
+    </div>
+
     <div class="toolbar">
       <button class="secondary" onclick="exportBackup()">导出备份</button>
-      <button class="secondary" onclick="openBackupModal()">📥 导入备份</button>
+      <button class="secondary" onclick="openBackupModal()">导入备份</button>
     </div>
+
     <div class="sub-tabs">
-      <div class="sub-tab active" id="subtab-bydate" onclick="switchArrivalTab('bydate')">📅 按日期记</div>
-      <div class="sub-tab" id="subtab-bystyle" onclick="switchArrivalTab('bystyle')">🔍 按款号查</div>
+      <div class="sub-tab active" id="subtab-bydate" onclick="switchArrivalTab('bydate')">按日期记</div>
+      <div class="sub-tab" id="subtab-bystyle" onclick="switchArrivalTab('bystyle')">按款号查</div>
     </div>
 
     <div id="arrival-bydate">
       <div class="panel">
         <div class="date-bar">
-          <span style="font-size:12px;font-weight:600;">来货日期：</span>
+          <label>来货日期</label>
           <input type="date" id="selectedDate" onchange="onDateChange(this.value)">
-          <button class="sm" onclick="setDateToday()">今天</button>
-          <button class="sm secondary" onclick="openScanModal('arrival')">📷 扫描纸单</button>
+          <button class="sm secondary" onclick="setDateToday()">今天</button>
+          <button class="sm secondary" onclick="openScanModal('arrival')">扫描纸单</button>
         </div>
         <div class="summary-line" id="daySummary"></div>
-        <div class="toolbar" style="margin-bottom:6px;">
+        <div class="toolbar" style="margin-bottom:10px;">
           <button class="sm" onclick="addArrivalForSelectedDate()">＋ 当天加一个款</button>
           <button class="sm success" onclick="importDateToInventory(selectedDate)">当天全部入库</button>
         </div>
@@ -469,7 +933,7 @@
       <div class="panel">
         <div class="panel-title">
           <span id="styleHistoryTitle">来货日期明细</span>
-          <button class="sm" onclick="addArrivalForSelectedStyle()">＋ 给该款加一笔</button>
+          <button class="sm secondary" onclick="addArrivalForSelectedStyle()">＋ 给该款加一笔</button>
         </div>
         <div id="styleHistoryList" class="history-list"></div>
       </div>
@@ -479,10 +943,10 @@
 
 <div class="bottom-nav">
   <div class="nav-item active" id="nav-inventory" onclick="switchPage('inventory')">
-    <span class="ico">📦</span>库存看板
+    <span class="ico">◫</span>库存看板
   </div>
   <div class="nav-item" id="nav-arrival" onclick="switchPage('arrival')">
-    <span class="ico">🚚</span>来货登记
+    <span class="ico">◈</span>来货登记
   </div>
 </div>
 
@@ -492,7 +956,7 @@
     <p>图片已生成：手机可长按保存，电脑点“下载图片”</p>
     <img id="exportPreview" alt="表格图片">
     <div class="modal-actions">
-      <a id="downloadLink" download="款号尺码表.png">下载图片</a>
+      <a id="downloadLink" download="小黑猫款号尺码表.png">下载图片</a>
       <button class="secondary" onclick="closeModal('imgModal')">关闭</button>
     </div>
   </div>
@@ -504,9 +968,9 @@
     <p><strong>扫描纸单</strong>：拍照/选图后尝试识别数字，可对照照片手动修改再导入。</p>
     <div class="scan-photo-wrap">
       <input id="scanFile" type="file" accept="image/*" capture="environment" onchange="handleScanPhoto(event)">
-      <div id="scanPhotoPreview" style="color:#94a3b8;font-size:12px;padding:6px;">点击选择照片或拍照</div>
+      <div id="scanPhotoPreview" style="color:#9AA29B;font-size:12px;padding:6px;">点击选择照片或拍照</div>
     </div>
-    <div class="modal-actions" style="margin-bottom:8px;">
+    <div class="modal-actions" style="margin-bottom:10px;">
       <button class="secondary" onclick="addScanRow()">＋ 手动加一行</button>
       <button class="secondary" onclick="runOcrOnScanPhoto()">尝试识别照片数字</button>
     </div>
@@ -521,15 +985,15 @@
 <!-- 导入备份弹窗 -->
 <div id="backupModal" class="modal hidden">
   <div class="modal-content">
-    <p><strong>📥 导入备份</strong>：支持之前导出的 JSON 文件。</p>
+    <p><strong>导入备份</strong>：支持之前导出的 JSON 文件。</p>
 
     <div class="backup-box">
-      <label>方式1：选择备份文件（.json）</label>
+      <label>方式一：选择备份文件（.json）</label>
       <input id="backupFileInput" type="file" accept="*/*" onchange="handleBackupFile(event)" style="width:100%;font-size:12px;">
     </div>
 
     <div class="backup-box">
-      <label>方式2：粘贴备份内容</label>
+      <label>方式二：粘贴备份内容</label>
       <textarea id="backupTextarea" class="backup-textarea" placeholder="把 .json 文件里的内容粘贴到这里..."></textarea>
     </div>
 
@@ -538,7 +1002,7 @@
       <label><input type="radio" name="importMode" value="merge"> 合并导入</label>
     </div>
 
-    <div class="toolbar" style="margin-bottom:8px;">
+    <div class="toolbar" style="margin-bottom:10px;">
       <button class="secondary" onclick="fillYesterdayBackup()">载入昨天16款备份</button>
       <button class="success" onclick="confirmImportBackup()">确认导入</button>
     </div>
@@ -587,6 +1051,24 @@ const YESTERDAY_BACKUP = [
   {"id":"id_1797431129755_mu49","style":"710","img":"","qty":{"M":0,"L":0,"XL":10,"XXL":35},"lastModified":1797431149208},
   {"id":"id_1797431130946_xi8u","style":"706","img":"","qty":{"M":0,"L":2,"XL":50,"XXL":70},"lastModified":1797431164942}
 ];
+
+/* 小猫图片容错：依次尝试常见文件名，最后显示柔和占位 */
+function initCatFallbacks() {
+  const candidates = ['cat.png', 'cat.jpg', 'cat.jpeg', 'cat.webp', 'logo.png', 'logo.jpg'];
+  document.querySelectorAll('.cat-frame img').forEach(img => {
+    let idx = 0;
+    img.onerror = function () {
+      idx++;
+      if (idx < candidates.length) {
+        this.src = candidates[idx];
+      } else {
+        this.onerror = null;
+        const wrap = this.parentElement;
+        wrap.innerHTML = '<div class="cat-fallback">小黑猫<br>待上传</div>';
+      }
+    };
+  });
+}
 
 function todayStr() {
   const d = new Date();
@@ -651,6 +1133,8 @@ function normalizeInventoryItem(item) {
 }
 
 function init() {
+  initCatFallbacks();
+
   let raw = localStorage.getItem(STORAGE_INV);
   if (!raw) raw = localStorage.getItem(LEGACY_INV);
   if (raw) {
@@ -871,7 +1355,6 @@ function renderInventory() {
       };
 
       input.onblur = () => {
-        const val = Number(item.qty[size]) || 0;
         syncInventoryQtyInput(input, item, size, false);
         updateRowQtyFlags(item);
       };
@@ -1058,7 +1541,13 @@ function renderByDate() {
 
   const rowsBox = document.getElementById('dayRows');
   if (!dayItems.length) {
-    rowsBox.innerHTML = `<div style="color:#94a3b8;font-size:12px;padding:6px 0;text-align:center;">这天还没有记录，点“当天加一个款”开始登记</div>`;
+    rowsBox.innerHTML = `
+      <div class="empty-cat">
+        <div class="mini-cat"><img src="cat.png" alt="小黑猫"></div>
+        <div>这天还没有记录，点“当天加一个款”开始登记</div>
+      </div>
+    `;
+    initCatFallbacks();
   } else {
     rowsBox.innerHTML = dayItems.map(buildDayRowHtml).join('');
   }
@@ -1072,7 +1561,7 @@ function renderByDate() {
   const historyBox = document.getElementById('dateHistory');
 
   if (!dates.length) {
-    historyBox.innerHTML = `<div style="color:#94a3b8;font-size:12px;text-align:center;padding:6px;">暂无历史来货</div>`;
+    historyBox.innerHTML = `<div style="color:#9AA29B;font-size:12px;text-align:center;padding:8px;">暂无历史来货</div>`;
     return;
   }
 
@@ -1130,7 +1619,7 @@ function buildDayRowHtml(arr) {
           }).join('')}
         </div>
         <div class="day-edit-bottom">
-          <input class="mini" style="flex:1;text-align:left;" placeholder="备注/供应商"
+          <input class="mini" style="flex:1;text-align:left;" placeholder="备注 / 供应商"
             value="${escapeAttr(arr.note || '')}"
             oninput="onArrivalNoteInput('${arr.id}', this.value)">
           <button class="sm success" onclick="toggleDayRowEdit('${arr.id}')">完成</button>
@@ -1283,7 +1772,7 @@ function renderByStyle() {
   const title = document.getElementById('styleHistoryTitle');
 
   if (!selectedStyle) {
-    statsBox.innerHTML = `<div style="color:#94a3b8;font-size:12px;">暂无来货记录</div>`;
+    statsBox.innerHTML = `<div style="color:#9AA29B;font-size:12px;">暂无来货记录</div>`;
     title.textContent = '来货日期明细';
     listBox.innerHTML = '';
     return;
@@ -1311,7 +1800,7 @@ function renderByStyle() {
   `;
 
   if (!list.length) {
-    listBox.innerHTML = `<div style="color:#94a3b8;padding:10px;text-align:center;font-size:12px;">该款暂无来货记录</div>`;
+    listBox.innerHTML = `<div style="color:#9AA29B;padding:12px;text-align:center;font-size:12px;">该款暂无来货记录</div>`;
     return;
   }
 
@@ -1354,7 +1843,7 @@ function renderByStyle() {
               `;
             }).join('')}
           </div>
-          <div style="display:flex;gap:5px;align-items:center;">
+          <div style="display:flex;gap:6px;align-items:center;">
             <input class="mini" style="flex:1;text-align:left;" placeholder="备注"
               value="${escapeAttr(arr.note)}"
               oninput="onArrivalNoteInput('${arr.id}', this.value)">
@@ -1421,8 +1910,8 @@ async function generateTableImage() {
   if (items.length === 0) { alert('还没有数据'); return; }
   const loadedImgs = await Promise.all(items.map(item => loadImage(item.img)));
   const scale = 2;
-  const width = 640;
-  const titleArea = 56, headerRow1 = 46, headerRow2 = 42, rowHeight = 86, footerHeight = 38;
+  const width = 660;
+  const titleArea = 64, headerRow1 = 48, headerRow2 = 42, rowHeight = 88, footerHeight = 42;
   const height = titleArea + headerRow1 + headerRow2 + items.length * rowHeight + footerHeight + 28;
 
   const canvas = document.createElement('canvas');
@@ -1430,21 +1919,25 @@ async function generateTableImage() {
   canvas.height = height * scale;
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height);
 
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 21px sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('电商款号尺码数量表', width / 2, titleArea / 2 + 6);
+  ctx.fillStyle = '#FFFDF9';
+  ctx.fillRect(0, 0, width, height);
 
-  const x = [28, 118, 218, 280, 342, 404, 466, 612];
+  ctx.fillStyle = '#2D342F';
+  ctx.font = '600 21px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('小黑猫 · 款号尺码数量表', width / 2, titleArea / 2 + 4);
+
+  const x = [26, 116, 216, 286, 356, 426, 492, 634];
   let y = titleArea;
 
-  ctx.fillStyle = '#f8fafc';
+  ctx.fillStyle = '#F8F6F0';
   ctx.fillRect(x[0], y, x[7] - x[0], headerRow1 + headerRow2);
 
   function strokeRect(x1, y1, x2, y2) {
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#E8E3D8';
+    ctx.lineWidth = 1;
     ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
   }
 
@@ -1454,15 +1947,15 @@ async function generateTableImage() {
   strokeRect(x[6], y, x[7], y + headerRow1 + headerRow2);
   for (let i = 0; i < 4; i++) strokeRect(x[2 + i], y + headerRow1, x[3 + i], y + headerRow1 + headerRow2);
 
-  ctx.fillStyle = '#475569';
-  ctx.font = 'bold 15px sans-serif';
+  ctx.fillStyle = '#6E7770';
+  ctx.font = '600 14px "PingFang SC", "Microsoft YaHei", sans-serif';
   const headMidY = y + (headerRow1 + headerRow2) / 2;
   ctx.fillText('款号', (x[0] + x[1]) / 2, headMidY);
   ctx.fillText('图片', (x[1] + x[2]) / 2, headMidY);
   ctx.fillText('尺码与数量', (x[2] + x[6]) / 2, y + headerRow1 / 2);
   ctx.fillText('未修改天数', (x[6] + x[7]) / 2, headMidY);
 
-  ctx.font = 'bold 14px sans-serif';
+  ctx.font = '600 13px "PingFang SC", "Microsoft YaHei", sans-serif';
   SIZES.forEach((size, i) => {
     ctx.fillText(size, (x[2 + i] + x[3 + i]) / 2, y + headerRow1 + headerRow2 / 2);
   });
@@ -1474,8 +1967,8 @@ async function generateTableImage() {
     for (let i = 0; i < 7; i++) strokeRect(x[i], rowTop, x[i + 1], rowTop + rowHeight);
     const midY = rowTop + rowHeight / 2;
 
-    ctx.fillStyle = '#1e293b';
-    ctx.font = 'bold 16px sans-serif';
+    ctx.fillStyle = '#2D342F';
+    ctx.font = '600 15px "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.fillText(item.style || '-', (x[0] + x[1]) / 2, midY);
 
     const img = loadedImgs[index];
@@ -1486,10 +1979,10 @@ async function generateTableImage() {
       w *= ratio; h *= ratio;
       ctx.drawImage(img, (x[1] + x[2]) / 2 - w / 2, midY - h / 2, w, h);
     } else {
-      ctx.strokeStyle = '#e2e8f0';
-      ctx.strokeRect((x[1] + x[2]) / 2 - 25, midY - 25, 50, 50);
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '12px sans-serif';
+      ctx.strokeStyle = '#E8E3D8';
+      ctx.strokeRect((x[1] + x[2]) / 2 - 24, midY - 24, 48, 48);
+      ctx.fillStyle = '#B9C0BA';
+      ctx.font = '11px sans-serif';
       ctx.fillText('无图', (x[1] + x[2]) / 2, midY);
     }
 
@@ -1500,50 +1993,50 @@ async function generateTableImage() {
 
       if (val === 0) {
         if (flag.cls === 'arrow') {
-          ctx.fillStyle = '#dc2626';
-          ctx.font = 'bold 16px sans-serif';
+          ctx.fillStyle = '#B65B53';
+          ctx.font = '600 15px sans-serif';
           ctx.fillText('×', cx, midY - 9);
-          ctx.fillStyle = '#d97706';
-          ctx.font = 'bold 12px sans-serif';
+          ctx.fillStyle = '#BF8250';
+          ctx.font = '600 11px sans-serif';
           ctx.fillText(flag.text.replace('×', ''), cx, midY + 10);
         } else if (flag.cls === 'off') {
-          ctx.fillStyle = '#6b7280';
-          ctx.font = 'bold 14px sans-serif';
+          ctx.fillStyle = '#8A928C';
+          ctx.font = '600 13px sans-serif';
           ctx.fillText('×停', cx, midY);
         } else {
-          ctx.fillStyle = '#dc2626';
-          ctx.font = 'bold 17px sans-serif';
+          ctx.fillStyle = '#B65B53';
+          ctx.font = '600 16px sans-serif';
           ctx.fillText('×', cx, midY);
         }
       } else if (val >= HIGH_QTY) {
-        ctx.fillStyle = '#16a34a';
-        ctx.font = 'bold 20px sans-serif';
+        ctx.fillStyle = '#4C7561';
+        ctx.font = '700 20px sans-serif';
         ctx.fillText('✔', cx, midY);
       } else {
-        ctx.fillStyle = '#1e293b';
-        ctx.font = 'bold 16px sans-serif';
+        ctx.fillStyle = '#2D342F';
+        ctx.font = '600 15px "PingFang SC", "Microsoft YaHei", sans-serif';
         ctx.fillText(String(val), cx, midY);
       }
     });
 
     const days = calcDays(item.lastModified);
-    ctx.fillStyle = days >= WARN_DAYS ? '#dc2626' : '#1e293b';
-    ctx.font = 'bold 16px sans-serif';
+    ctx.fillStyle = days >= WARN_DAYS ? '#B65B53' : '#456B8A';
+    ctx.font = '600 14px "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.fillText(`${days} 天`, (x[6] + x[7]) / 2, midY);
   });
 
   const now = new Date();
   const pad = n => String(n).padStart(2, '0');
   const timeStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '12px sans-serif';
+  ctx.fillStyle = '#9AA29B';
+  ctx.font = '11.5px "PingFang SC", sans-serif';
   ctx.fillText(`生成时间：${timeStr}`, width / 2, height - 20);
 
   const dataUrl = canvas.toDataURL('image/png');
   document.getElementById('exportPreview').src = dataUrl;
   const link = document.getElementById('downloadLink');
   link.href = dataUrl;
-  link.download = `款号尺码表_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.png`;
+  link.download = `小黑猫款号尺码表_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}.png`;
   document.getElementById('imgModal').classList.remove('hidden');
 }
 
@@ -1577,7 +2070,7 @@ function addScanRow(init = {}) {
 function renderScanRows() {
   const box = document.getElementById('scanRows');
   if (!scanRowsData.length) {
-    box.innerHTML = `<div style="color:#94a3b8;font-size:12px;text-align:center;margin:8px 0;">暂无行，可点“尝试识别”或“手动加一行”</div>`;
+    box.innerHTML = `<div style="color:#9AA29B;font-size:12px;text-align:center;margin:8px 0;">暂无行，可点“尝试识别”或“手动加一行”</div>`;
     return;
   }
   box.innerHTML = scanRowsData.map((r, idx) => `
@@ -1590,7 +2083,7 @@ function renderScanRows() {
             oninput="scanRowsData[${idx}]['${s}'] = this.value">
         `).join('')}
       </div>
-      <div style="text-align:right;margin-top:5px;">
+      <div style="text-align:right;margin-top:6px;">
         <button class="sm danger" onclick="removeScanRow(${idx})">删除行</button>
       </div>
     </div>
@@ -1698,7 +2191,7 @@ function commitScanRows() {
 /* ---------- 备份 ---------- */
 function exportBackup() {
   const data = {
-    version: 6,
+    version: 7,
     exportedAt: Date.now(),
     inventory: items,
     arrivals: arrivals
@@ -1707,7 +2200,7 @@ function exportBackup() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `款号尺码备份_${Date.now()}.json`;
+  a.download = `小黑猫尺码备份_${Date.now()}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
